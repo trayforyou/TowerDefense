@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.UI;
 using _Project.Scripts.Session;
+using Zenject;
 
 namespace _Project.Scripts.MainMenuScene
 {
@@ -23,14 +25,14 @@ namespace _Project.Scripts.MainMenuScene
         protected override void OnDestroy() =>
             UnSubscribeAll();
 
-        public void Initialize(int costCastleHealth, int costCastleSpeed, int costCastleDamage, int costTowerSpeed,
-            int costTowerDamage)
+        [Inject]
+        public void Construct(LevelConfig levelConfig)
         {
-            _buttonCastleHealth.Initialize(costCastleHealth);
-            _buttonCastleSpeed.Initialize(costCastleSpeed);
-            _buttonCastleDamage.Initialize(costCastleDamage);
-            _buttonTowerSpeed.Initialize(costTowerSpeed);
-            _buttonTowerDamage.Initialize(costTowerDamage);
+            _buttonCastleHealth.Initialize(levelConfig.CastleHealthUpCost);
+            _buttonCastleSpeed.Initialize(levelConfig.CastleSpeedUpCost);
+            _buttonCastleDamage.Initialize(levelConfig.CastleDamageUpCost);
+            _buttonTowerSpeed.Initialize(levelConfig.TowerSpeedUpCost);
+            _buttonTowerDamage.Initialize(levelConfig.TowerDamageUpCost);
             InitializeCardButtons();
             SubscribeAll();
         }

@@ -10,6 +10,7 @@ using _Project.Scripts.Enemies;
 using _Project.Scripts.Savers;
 using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
+using Zenject;
 
 namespace _Project.Scripts.Session
 {
@@ -35,11 +36,10 @@ namespace _Project.Scripts.Session
         [SerializeField] private EnemiesConfig _enemiesConfig;
         [SerializeField] private ShooterConfig _shooterConfig;
         [SerializeField] private CastleConfig _castleConfig;
-        [SerializeField] private MoneyConfig _moneyConfig;
         [SerializeField] private BuildConfig _buildConfig;
-        [SerializeField] private LevelConfig _levelConfig;
         [SerializeField] private string _menuSceneName = "Menu";
 
+        private MoneyConfig _moneyConfig;
         private GameInfoCollector _gameInfoCollector;
         private List<IDisposable> _disposables;
         private InputDispatcher _inputDispatcher;
@@ -70,18 +70,25 @@ namespace _Project.Scripts.Session
         private MainGrowthCalculator _growthCalculator;
         private SaveDataLevels _levelData;
 
+        [Inject]
+        public void Construct(Saver saver, MetaMoneyBank bank, MainGrowthCalculator growthCalculator,
+            MoneyConfig moneyConfig, Camera mainCamera)
+        {
+            _saver = saver;
+            _bank = bank;
+            _growthCalculator = growthCalculator;
+            _moneyConfig = moneyConfig;
+            _mainCamera = mainCamera;
+        }
+
         private void Awake()
         {
             _disposables = new();
-            _mainCamera = Camera.main;
             _inputDispatcher = new InputDispatcher();
             _disposables.Add(_inputDispatcher);
-            _saver = new Saver();
             _wallet = new Wallet();
             _uICreator = new UICreator(_canvas);
-            _bank = new MetaMoneyBank(_saver, _moneyConfig);
             _levelData = _saver.LoadDataLevels();
-            _growthCalculator = new MainGrowthCalculator(_levelConfig);
 
             CastlePlacer castlePlacer = new CastlePlacer();
             _castle = castlePlacer.PlaceAtScreenCenter(_castlePrefab, _mainCamera, _groundLayer);

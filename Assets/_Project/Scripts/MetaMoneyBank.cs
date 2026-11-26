@@ -13,17 +13,14 @@ namespace _Project.Scripts
 
         public event Action<int> OnValueChanged;
 
-        public MetaMoneyBank(Saver saver, MoneyConfig moneyConfig) : this(saver) =>
-            _moneyConfig = moneyConfig;
-
-        public MetaMoneyBank(Saver saver) =>
+        public MetaMoneyBank(Saver saver, MoneyConfig moneyConfig)
+        {
             _saver = saver;
-
+            _moneyConfig = moneyConfig;
+        }
+        
         public int CalculateMoney(int waveCount, int enemiesDeath)
         {
-            if (_moneyConfig == null)
-                return 0;
-
             if (waveCount < 0 || enemiesDeath < 0)
                 throw new ArgumentOutOfRangeException("waveCount", "waveCount and enemiesDeath must be nonnegative");
 
