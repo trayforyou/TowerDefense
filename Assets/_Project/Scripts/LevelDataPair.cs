@@ -8,7 +8,7 @@ namespace _Project.Scripts
         public MetaUpgradeType UpgradeType;
         public int UpgradeLevel;
 
-        public LevelDataPair(MetaUpgradeType  upgradeType, int upgradeLevel)
+        public LevelDataPair(MetaUpgradeType upgradeType, int upgradeLevel)
         {
             UpgradeLevel = upgradeLevel;
             UpgradeType = upgradeType;

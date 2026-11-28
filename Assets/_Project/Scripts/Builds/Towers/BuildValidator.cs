@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using _Project.Scripts.Builds.Castles;
+using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
 
 namespace _Project.Scripts.Builds.Towers
@@ -10,12 +11,12 @@ namespace _Project.Scripts.Builds.Towers
         private readonly float _minDistanceForBuilding;
 
         private HashSet<Tower> _towers = new();
-        
+
         public int TowersBuilt => _towers.Count;
 
-        public BuildValidator(Castle castle, float minDistanceForBuilding)
+        public BuildValidator(Castle castle, BuildConfig buildConfig)
         {
-            _minDistanceForBuilding = minDistanceForBuilding;
+            _minDistanceForBuilding = buildConfig.MinDistanceForBuilding;
             _castle = castle;
         }
 

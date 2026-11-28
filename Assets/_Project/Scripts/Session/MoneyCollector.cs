@@ -13,17 +13,15 @@ namespace _Project.Scripts.Session
         public MoneyCollector(Wallet wallet, MoneyConfig moneyConfig, SpawnerCurator curator)
         {
             _wallet = wallet;
-            _config = moneyConfig; 
+            _config = moneyConfig;
             _curator = curator;
-            
+
             _curator.RegisteredKill += RegisterKill;
         }
-        
-        public void Dispose()
-        {
+
+        public void Dispose() =>
             _curator.RegisteredKill -= RegisterKill;
-        }
-        
+
         private void RegisterKill() =>
             _wallet.AddMoney(_config.MoneyPerKill);
     }

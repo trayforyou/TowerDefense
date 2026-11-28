@@ -10,7 +10,7 @@
             Multiplier = multiplier;
             MaxLimit = maxLimit;
         }
-        
+
         public UpgradeCalculateParameters(float multiplier)
         {
             Multiplier = multiplier;

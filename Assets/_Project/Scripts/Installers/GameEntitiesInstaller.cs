@@ -1,21 +1,10 @@
+using _Project.Scripts;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Enemies;
 using UnityEngine;
 using Zenject;
-
-public enum TowerType
-{
-    FastTower,
-    StrongTower
-}
-
-public enum LayerType
-{
-    GroundLayer,
-    CastleLayer
-}
 
 public class GameEntitiesInstaller : MonoInstaller
 {
@@ -35,11 +24,11 @@ public class GameEntitiesInstaller : MonoInstaller
             .FromInstance(_camera)
             .AsSingle();   
         Container.Bind<CastlePlacer>()
-            .AsSingle();
+            .AsTransient();
         Container.Bind<Castle>()
             .FromMethod(context =>
                 {
-                    var placer = context.Container.Resolve<CastlePlacer>();
+                    CastlePlacer placer = context.Container.Resolve<CastlePlacer>();
                     Camera camera =  context.Container.Resolve<Camera>();
                     return placer.PlaceAtScreenCenter(_castlePrefab, camera,_groundLayer);
                 })

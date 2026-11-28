@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
 using UnityEngine.UI;
-using _Project.Scripts.Session;
 using Zenject;
 
 namespace _Project.Scripts.MainMenuScene
 {
-    public class MainUpgraderMenu : GameInteractionMenu, IUIElement
+    public class MainUpgraderMenu : GameInteractionMenu
     {
         [SerializeField] private Button _closeMenu;
         [SerializeField] private CardButton _buttonCastleHealth;

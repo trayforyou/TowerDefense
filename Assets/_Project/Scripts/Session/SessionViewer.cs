@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _Project.Scripts.Session
 {
-    public class SessionViewer : MonoBehaviour, IUIElement
+    public class SessionViewer : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI _wavesCount;
         [SerializeField] private TextMeshProUGUI _moneyInfo;
@@ -38,10 +38,8 @@ namespace _Project.Scripts.Session
         public void Hide() =>
             _canvasGroup.alpha = 0;
 
-        public void ChangeWaveTime(int time)
-        {
+        public void ChangeWaveTime(int time) => 
             _waveTimeInfo.text = _waveTimeText + time;
-        }
 
         public void InitializeEnemiesCount(int maxEnemies)
         {

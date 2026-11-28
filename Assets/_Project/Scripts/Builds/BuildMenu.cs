@@ -1,12 +1,11 @@
 using System;
-using _Project.Scripts.Session;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.Builds
 {
-    public class BuildMenu : GameInteractionMenu, IUIElement
+    public class BuildMenu : GameInteractionMenu
     {
         [SerializeField] private Button _buttonFastTower;
         [SerializeField] private TextMeshProUGUI _tMPFastTower;

@@ -46,7 +46,7 @@ namespace _Project.Scripts
         {
             SaveDataLevels data = _saver.LoadDataLevels();
 
-            foreach (MetaUpgradeType type in Enum.GetValues(typeof(MetaUpgradeType))) 
+            foreach (MetaUpgradeType type in Enum.GetValues(typeof(MetaUpgradeType)))
                 _currentLevels[type] = data.GetLevel(type);
         }
 

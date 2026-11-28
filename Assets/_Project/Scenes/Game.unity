@@ -6379,29 +6379,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84ab10cd3da9b7a4b87bbdcc902faacb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _buildMenuPrefab: {fileID: 1552446786446930650, guid: 95708d49f7cd0214784d3321c555042e, type: 3}
-  _upgradeMenuPrefab: {fileID: 2008563677371395894, guid: f8c5ae9a7021b6e4e9e74bebcdd6d58e, type: 3}
-  _endMenuPrefab: {fileID: 7720419973839908145, guid: 082d632917623d14a9bec8bf2b8aa678, type: 3}
-  _sessionViewerPrefab: {fileID: 613730105492136747, guid: 6ddc15f0e1444da4795e9bb7cf7fa613, type: 3}
-  _bulletPrefab: {fileID: 8921283490400678286, guid: f6c0b88ee3dd11646bc014eae02b5204, type: 3}
-  _enemyPrefab: {fileID: 1113657566285510323, guid: 9867e8f8158e0e940b66ea1694e334fd, type: 3}
-  _fastTowerPrefab: {fileID: 1473425660213651782, guid: b77ae07c0728b834b847e00fe3b47140, type: 3}
-  _strongTowerPrefab: {fileID: 4097435878518692381, guid: ecaa4f0f4e288e147af1e54ba78e5322, type: 3}
-  _castlePrefab: {fileID: 8952569508953095174, guid: fcabe89e00e7d0d46b83ae63a11d0860, type: 3}
-  _groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  _castleLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  _canvas: {fileID: 982798454}
-  _strongTowerConfig: {fileID: 11400000, guid: 1f7887d075237b046a86beefb907c213, type: 2}
-  _fastTowerConfig: {fileID: 11400000, guid: 1a3cc6306c681e8488f5ad589897d70c, type: 2}
-  _enemiesConfig: {fileID: 11400000, guid: ca304a67c4071c14782f7a854ec06530, type: 2}
-  _shooterConfig: {fileID: 11400000, guid: 195bf222db7522f42bb5924cb7db6cdf, type: 2}
-  _castleConfig: {fileID: 11400000, guid: a499782172d7d37479a06928a38bcef0, type: 2}
-  _buildConfig: {fileID: 11400000, guid: a5f15d3c0af34ef43bc2d95dc24c3974, type: 2}
-  _menuSceneName: Menu
 --- !u!4 &727398362
 Transform:
   m_ObjectHideFlags: 0
@@ -15250,6 +15227,8 @@ GameObject:
   - component: {fileID: 2016712745}
   - component: {fileID: 2016712744}
   - component: {fileID: 2016712746}
+  - component: {fileID: 2016712748}
+  - component: {fileID: 2016712747}
   m_Layer: 0
   m_Name: SceneContext
   m_TagString: Untagged
@@ -15269,9 +15248,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89715ad69b973a14899afa2c6730b30b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zenject::Zenject.SceneContext
-  _scriptableObjectInstallers: []
+  _scriptableObjectInstallers:
+  - {fileID: 11400000, guid: 211c5316e6007924da182352bf0c8566, type: 2}
   _monoInstallers:
   - {fileID: 2016712746}
+  - {fileID: 2016712748}
+  - {fileID: 2016712747}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -15317,6 +15299,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInstaller
   _camera: {fileID: 330585545}
+  _enemyPrefab: {fileID: 1113657566285510323, guid: 9867e8f8158e0e940b66ea1694e334fd, type: 3}
+  _castlePrefab: {fileID: 8952569508953095174, guid: fcabe89e00e7d0d46b83ae63a11d0860, type: 3}
+  _fastTowerPrefab: {fileID: 1473425660213651782, guid: b77ae07c0728b834b847e00fe3b47140, type: 3}
+  _strongTowerPrefab: {fileID: 4097435878518692381, guid: ecaa4f0f4e288e147af1e54ba78e5322, type: 3}
+  _bulletPrefab: {fileID: 8921283490400678286, guid: f6c0b88ee3dd11646bc014eae02b5204, type: 3}
+  _groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  _castleLayer:
+    serializedVersion: 2
+    m_Bits: 128
+--- !u!114 &2016712747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016712743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d26aa7d3225214bae7a48ea605a963, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameLogicInstaller
+  _menuSceneName: Menu
+--- !u!114 &2016712748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2016712743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e08b72f3be2d55742bf71c0560e0601e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameUIInstaller
+  _canvasTransform: {fileID: 982798455}
+  _buildMenuPrefab: {fileID: 5567820343074145128, guid: 33476294abe37a5479340b472163f0fe, type: 3}
+  _upgradeMenuPrefab: {fileID: 3030716086708554853, guid: 54739ae6294034246a32b5bc8761e1f6, type: 3}
+  _endMenuPrefab: {fileID: 4799198517850248851, guid: 038fd3626f1552543baf605fd1c02310, type: 3}
+  _sessionViewerPrefab: {fileID: 5053793773948573582, guid: 96982cfd9ad590f4bb2fbf357a2b3766, type: 3}
 --- !u!4 &2017250197 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a41fa278112a405439fa6341c421e1d2, type: 3}

@@ -19,7 +19,9 @@ namespace _Project.Scripts
         protected virtual void Start() =>
             Hide();
 
-        protected virtual void OnDestroy() { }
+        protected virtual void OnDestroy()
+        {
+        }
 
         public void Show()
         {

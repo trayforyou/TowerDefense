@@ -5,7 +5,7 @@ namespace _Project.Scripts.Session
     public class Wallet
     {
         public event Action<int> ValueChanged;
-        
+
         public int Count { get; private set; }
 
         public void RefreshInfo() =>
@@ -14,7 +14,6 @@ namespace _Project.Scripts.Session
         public void AddMoney(int count)
         {
             Count += count;
-
             ValueChanged?.Invoke(Count);
         }
 

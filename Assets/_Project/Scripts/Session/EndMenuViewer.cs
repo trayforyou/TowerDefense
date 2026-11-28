@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace _Project.Scripts.Session
 {
-    public class EndMenuViewer : MonoBehaviour, IUIElement
+    public class EndMenuViewer : MonoBehaviour
     {
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private Button _restart;
@@ -38,15 +38,15 @@ namespace _Project.Scripts.Session
             _menu.onClick.RemoveListener(GoToMenu);
         }
 
-        public void Show() =>
-            _canvasGroup.Show();
-
         public void SetValue(int waves, int enemies, int currency)
         {
             _waves.text = _wavesText + waves;
             _enemiesKilled.text = _enemiesKilledText + enemies;
             _moneyPerSession.text = _moneyPerSessionText + currency;
         }
+
+        public void Show() =>
+            _canvasGroup.Show();
 
         private void Hide() =>
             _canvasGroup.Hide();

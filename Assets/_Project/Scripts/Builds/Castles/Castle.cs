@@ -19,7 +19,10 @@ namespace _Project.Scripts.Builds.Castles
         public event Action Died;
 
         public int CurrentHealth => _health.Points;
-        
+
+        [ContextMenu("Die")]
+        public void DieFromInspector() => Die(); // TO DO Для отладки потом удалить
+
         private void Awake() =>
             _particles = GetComponent<ParticleSystem>();
 

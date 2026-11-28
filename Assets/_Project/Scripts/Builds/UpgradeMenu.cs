@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace _Project.Scripts.Builds
 {
-    public class UpgradeMenu : GameInteractionMenu, IUIElement
+    public class UpgradeMenu : GameInteractionMenu
     {
         [SerializeField] private Button _buttonHealthier;
         [SerializeField] private Button _buttonFaster;

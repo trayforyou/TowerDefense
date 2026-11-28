@@ -10,16 +10,16 @@ namespace _Project.Scripts.Session
 
         public event Action SceneRestarted;
         public event Action ReturnedToMenu;
-        
-        public SceneChanger(EndMenuViewer endMenu,string sceneName)
+
+        public SceneChanger(EndMenuViewer endMenu, string sceneName)
         {
             _endMenu = endMenu;
             _mainMenuScene = sceneName;
-            
+
             _endMenu.ButtonRestartClicked += ReloadScene;
             _endMenu.ButtonMenuClicked += GoToMenu;
         }
-        
+
         private void ReloadScene()
         {
             _endMenu.ButtonRestartClicked -= ReloadScene;
