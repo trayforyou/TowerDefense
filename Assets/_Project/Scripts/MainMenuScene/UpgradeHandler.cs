@@ -12,12 +12,6 @@ namespace _Project.Scripts.MainMenuScene
         private readonly MetaMoneyBank _bank;
         private readonly MainMenu _menu;
 
-        private int _healthCastleLevel;
-        private int _damageCastleLevel;
-        private int _speedCastleLevel;
-        private int _damageTowersLevel;
-        private int _speedTowersLevel;
-
         public UpgradeHandler(MainMenu menu, MainUpgraderMenu upgraderMenu, MetaLevelController levelController,
             MainGrowthCalculator calculator, MetaMoneyBank bank, LevelConfig config)
         {

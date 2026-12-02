@@ -11,53 +11,42 @@ namespace _Project.Scripts.Builds.Castles
         private readonly Upgrade _speedUpgrade;
         private readonly Wallet _wallet;
         private readonly CastleConfig _castleConfig;
+        private readonly Castle _castle;
+        
+        private float _currentDelay;
+        private int _currentDamage;
 
         public event Action OnUpgradeComplete;
 
         public int UpgradeCastleCost => _castleConfig.UpgradeCastleCost;
-        
+
         public CastleUpper(CastleConfig castleConfig, Wallet wallet, Castle castle, Action<int> changeCostUpgradeHealth,
             Action<int> changeCostUpgradeForce, Action<int> changeCostUpgradeSpeed)
         {
             _wallet = wallet;
             _castleConfig = castleConfig;
-            var currentDelay = castleConfig.StartDelayShootCastle;
-            var currentDamage = castleConfig.StartDamageCastle;
-
+            _currentDelay = castleConfig.StartDelayShootCastle;
+            _currentDamage = castleConfig.StartDamageCastle;
+            _castle = castle;
+            
             _healthUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier,
-                castle.UpHealth,
-                cost => changeCostUpgradeHealth?.Invoke(cost));
+                castleConfig.CostMultiplier, castle.UpHealth, changeCostUpgradeHealth);
 
             _forceUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier,
-                () =>
-                {
-                    int tempDamage = currentDamage;
-                    currentDamage = (int)(currentDamage * castleConfig.UpgradeMultiplier);
-                    if (tempDamage == currentDamage)
-                        currentDamage++;
-                    castle.UpForce(currentDamage);
-                },
-                cost => changeCostUpgradeForce?.Invoke(cost));
+                castleConfig.CostMultiplier, UpgradeForce, changeCostUpgradeForce);
 
             _speedUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier,
-                () =>
-                {
-                    currentDelay /= castleConfig.UpgradeMultiplier;
-                    castle.UpSpeed(currentDelay);
-                },
-                cost => changeCostUpgradeSpeed?.Invoke(cost));
+                castleConfig.CostMultiplier, UpgradeSpeed, changeCostUpgradeSpeed);
+
         }
 
-        public int GetHealthUpgradeCost() => 
+        public int GetHealthUpgradeCost() =>
             _healthUpgrade.CurrentCost;
-        
-        public int GetForceUpgradeCost() => 
+
+        public int GetForceUpgradeCost() =>
             _forceUpgrade.CurrentCost;
 
-        public int GetSpeedUpgradeCost() => 
+        public int GetSpeedUpgradeCost() =>
             _speedUpgrade.CurrentCost;
 
         public void UpCastleHealth() =>
@@ -68,11 +57,29 @@ namespace _Project.Scripts.Builds.Castles
 
         public void UpCastleSpeed() =>
             ProcessUpgrade(_speedUpgrade);
-        
+
         private void ProcessUpgrade(Upgrade upgrade)
         {
             upgrade.TryUpgrade(_wallet);
             OnUpgradeComplete?.Invoke();
         }
+        
+        private void UpgradeForce()
+        {
+            int tempDamage = _currentDamage;
+            _currentDamage = (int)(_currentDamage * _castleConfig.UpgradeMultiplier);
+
+            if (tempDamage == _currentDamage)
+                _currentDamage++;
+
+            _castle.UpForce(_currentDamage);
+        }
+
+        private void UpgradeSpeed()
+        {
+            _currentDelay /= _castleConfig.UpgradeMultiplier;
+            _castle.UpSpeed(_currentDelay);
+        }
+
     }
 }

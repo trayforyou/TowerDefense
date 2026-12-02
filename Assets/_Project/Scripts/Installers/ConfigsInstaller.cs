@@ -1,7 +1,8 @@
+using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
 using Zenject;
 
-namespace _Project.Scripts.ScriptableObjects
+namespace _Project.Scripts.Installers
 {
     [CreateAssetMenu(fileName = "ConfigsInstaller", menuName = "Installers/ConfigsInstaller")]
     public class ConfigsInstaller : ScriptableObjectInstaller<ConfigsInstaller>
