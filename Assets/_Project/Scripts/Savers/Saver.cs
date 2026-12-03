@@ -1,3 +1,4 @@
+using Newtonsoft.Json;
 using UnityEngine;
 
 namespace _Project.Scripts.Savers
@@ -21,9 +22,12 @@ namespace _Project.Scripts.Savers
 
         private void Save<T>(T saveData, string key) where T : ISaveData
         {
-            string json = JsonUtility.ToJson(saveData);
+            string json = JsonConvert.SerializeObject(saveData);
+            
             PlayerPrefs.SetString(key, json);
             PlayerPrefs.Save();
+
+            Debug.Log($"Saved data: {json}");
         }
 
         private T Load<T>(string key) where T : ISaveData, new()
@@ -32,7 +36,7 @@ namespace _Project.Scripts.Savers
             {
                 string json = PlayerPrefs.GetString(key);
 
-                return JsonUtility.FromJson<T>(json);
+                return JsonConvert.DeserializeObject<T>(json);
             }
 
             return new T();

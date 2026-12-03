@@ -1,38 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 namespace _Project.Scripts.Savers
 {
     [Serializable]
     public class SaveDataLevels : ISaveData
     {
-        public List<LevelDataPair> Levels;
+        [JsonRequired]
+        private Dictionary<MetaUpgradeType, int> _levels;
 
+        [JsonConstructor]
         public SaveDataLevels()
         {
-            Levels = new();
+            _levels = new();
 
             foreach (MetaUpgradeType type in Enum.GetValues(typeof(MetaUpgradeType)))
-                Levels.Add(new LevelDataPair(type, 0));
+                _levels[type] = 0;
         }
 
-        public int GetLevel(MetaUpgradeType upgradeType)
-        {
-            foreach (LevelDataPair pair in Levels)
-            {
-                if (pair.UpgradeType == upgradeType)
-                    return pair.UpgradeLevel;
-            }
-            
-            throw new Exception($"Уровень {upgradeType.ToString()} не найден");
-        }
+        public int GetLevel(MetaUpgradeType upgradeType) => 
+            _levels.GetValueOrDefault(upgradeType, 0);
 
-        public SaveDataLevels(Dictionary<MetaUpgradeType, int> upgrades)
-        {
-            Levels = new();
-
-            foreach (var pair in upgrades)
-                Levels.Add(new LevelDataPair(pair.Key, pair.Value));
-        }
+        public SaveDataLevels(Dictionary<MetaUpgradeType, int> levels) =>
+            _levels = new Dictionary<MetaUpgradeType, int>(levels);
     }
 }
