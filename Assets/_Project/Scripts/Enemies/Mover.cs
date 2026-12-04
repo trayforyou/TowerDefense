@@ -1,6 +1,7 @@
 using System;
-using System.Collections;
+using System.Threading;
 using _Project.Scripts.ScriptableObjects;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -12,18 +13,20 @@ namespace _Project.Scripts.Enemies
         private NavMeshAgent _agent;
         private EnemiesConfig _config;
         private Transform _target;
-        private Coroutine _coroutine;
+        private CancellationTokenSource _tokenSource;
 
         public event Action HasCome;
         public event Action Running;
 
-        private void Awake() =>
-            _agent = GetComponent<NavMeshAgent>();
+        private void Awake() => 
+            _agent = GetComponent<NavMeshAgent>(); // TO DO Если в конструктор добавить NavMeshAgent, то можно будет убрать монобех.
+
+        private void OnDestroy() => 
+            Stop();
 
         public void Stop()
         {
-            if (_coroutine != null)
-                StopCoroutine(_coroutine);
+            _tokenSource.Clear();
 
             if (_agent.isActiveAndEnabled)
                 _agent.isStopped = true;
@@ -50,27 +53,34 @@ namespace _Project.Scripts.Enemies
                     throw new Exception("Агент не на навмеше");
             }
 
-            if (_coroutine != null)
-                StopCoroutine(_coroutine);
+            _tokenSource.Clear();
 
             _agent.destination = _target.position;
-            _coroutine = StartCoroutine(RunToTower());
+
+            _tokenSource = new CancellationTokenSource();
+            RunToTower(_tokenSource.Token).Forget();
         }
 
-        private IEnumerator RunToTower()
+        private async UniTaskVoid RunToTower(CancellationToken token) // TO DO Проверить на корректную работу
         {
-            _agent.isStopped = false;
+            try
+            {
+                _agent.isStopped = false;
 
-            Running?.Invoke();
+                Running?.Invoke();
 
-            yield return null;
+                await UniTask.NextFrame(token);
 
-            while (_agent.remainingDistance > _agent.stoppingDistance)
-                yield return null;
+                while (_agent.remainingDistance > _agent.stoppingDistance)
+                    await UniTask.NextFrame(token);
 
-            _agent.isStopped = true;
-            _agent.velocity = Vector3.zero;
-            HasCome?.Invoke();
+                _agent.isStopped = true;
+                _agent.velocity = Vector3.zero;
+                HasCome?.Invoke();
+            }
+            catch (OperationCanceledException)
+            {
+            }
         }
     }
 }
