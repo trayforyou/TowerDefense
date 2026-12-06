@@ -1,87 +1,79 @@
 ﻿using System;
-using _Project.Scripts.ScriptableObjects;
+using System.Threading;
+using _Project.Scripts.AssetLoader;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using Zenject;
 
 namespace _Project.Scripts.MainMenuScene
 {
+    //TO DO Класс слишком жирный. Разбить ? 
     public class UpgradeHandler : IDisposable
     {
-        private readonly MainUpgraderMenu _upgraderMenu;
-        private readonly MetaLevelController _levelController;
-        private readonly MainGrowthCalculator _calculator;
-        private readonly LevelConfig _config;
-        private readonly MetaMoneyBank _bank;
         private readonly MainMenu _menu;
+        private readonly Transform _canvasTransform;
+        private readonly IAssetLoader _assetLoader;
+        private readonly CancellationTokenSource _tokenSource;
+        private IInstantiator _instantiator;
 
-        public UpgradeHandler(MainMenu menu, MainUpgraderMenu upgraderMenu, MetaLevelController levelController,
-            MainGrowthCalculator calculator, MetaMoneyBank bank, LevelConfig config)
+        private bool _isLoading;
+        private MainUpgraderMenu _upgraderMenu; // TO DO MainUpgraderMenu не добавляется в конструктор
+        private MainUpgraderMenuPresenter _upgraderMenuPresenter;
+
+        public UpgradeHandler(MainMenu menu, IAssetLoader assetLoader, Transform canvasTransform,
+            IInstantiator instantiator)
         {
-            _config = config;
-            _bank = bank;
-            _calculator = calculator;
-            _levelController = levelController;
-            _upgraderMenu = upgraderMenu;
+            _tokenSource = new CancellationTokenSource();
+            _isLoading = false;
+            _assetLoader = assetLoader;
+            _instantiator = instantiator;
+            _canvasTransform = canvasTransform;
             _menu = menu;
 
-            SubscribeAll();
-            ChangeOpportunitiesBuy(_bank.GetBalance());
-        }
-
-        public void Dispose() =>
-            UnSubscribeAll();
-
-        private void SubscribeAll()
-        {
-            _levelController.OnLevelChanged += ChangeLevel;
             _menu.OnClickUpgrade += OpenUpgraderMenu;
-            _upgraderMenu.OnClickCloseMenu += CloseMenu;
-            _upgraderMenu.OnClickUpgrade += Upgrade;
-            _bank.OnValueChanged += ChangeOpportunitiesBuy;
         }
 
-        private void UnSubscribeAll()
+        public void Dispose()
         {
-            _levelController.OnLevelChanged -= ChangeLevel;
-            _menu.OnClickUpgrade -= OpenUpgraderMenu;
-            _upgraderMenu.OnClickCloseMenu -= CloseMenu;
-            _upgraderMenu.OnClickUpgrade -= Upgrade;
-            _bank.OnValueChanged -= ChangeOpportunitiesBuy;
-        }
+            _tokenSource?.Clear();
 
-        private void ChangeOpportunitiesBuy(int count)
-        {
-            _upgraderMenu.SetCanBuy(MetaUpgradeType.CastleHealth, count >= _config.CastleHealthUpCost);
-            _upgraderMenu.SetCanBuy(MetaUpgradeType.CastleSpeed, count >= _config.CastleSpeedUpCost);
-            _upgraderMenu.SetCanBuy(MetaUpgradeType.CastleDamage, count >= _config.CastleDamageUpCost);
-            _upgraderMenu.SetCanBuy(MetaUpgradeType.TowerSpeed, count >= _config.TowerSpeedUpCost);
-            _upgraderMenu.SetCanBuy(MetaUpgradeType.TowerDamage, count >= _config.TowerDamageUpCost);
-        }
-
-        private void ChangeLevel(MetaUpgradeType type, int level) =>
-            _upgraderMenu.SetLevel(type, level, _calculator.GetMultiply(type, level));
-
-        private void Upgrade(MetaUpgradeType type)
-        {
-            int cost = type switch
+            if (_upgraderMenu != null)
             {
-                MetaUpgradeType.CastleHealth => _config.CastleHealthUpCost,
-                MetaUpgradeType.CastleDamage => _config.CastleDamageUpCost,
-                MetaUpgradeType.CastleSpeed => _config.CastleSpeedUpCost,
-                MetaUpgradeType.TowerDamage => _config.TowerDamageUpCost,
-                MetaUpgradeType.TowerSpeed => _config.TowerSpeedUpCost,
-                _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
-            };
+                _upgraderMenuPresenter?.Dispose();
+                _assetLoader.ReleaseInstance(_upgraderMenu.gameObject);
+            }
 
-            if (_bank.TryGetMoney(cost))
-                _levelController.UpLevel(type);
+            _menu.OnClickUpgrade -= OpenUpgraderMenu;
         }
 
-        private void OpenUpgraderMenu()
+        private void OpenUpgraderMenu() =>
+            OpenUpgraderMenuAsync().Forget();
+
+        private async UniTaskVoid OpenUpgraderMenuAsync()
         {
-            _levelController.InvokeAllLevels();
-            _upgraderMenu.Show();
-        }
+            if (_isLoading)
+                return;
 
-        private void CloseMenu() =>
-            _upgraderMenu.Hide();
+            if (_upgraderMenu == null)
+            {
+                _isLoading = true;
+                CancellationToken token = _tokenSource.Token;
+                MainUpgraderMenu mainUpgraderMenu =
+                    await _assetLoader.InstantiateAsync<MainUpgraderMenu>("MainUpgradeMenu", _canvasTransform);
+                _isLoading = false;
+
+                if (token.IsCancellationRequested)
+                {
+                    _assetLoader.ReleaseInstance(mainUpgraderMenu.gameObject);
+                    return;
+                }
+
+                _upgraderMenu = mainUpgraderMenu;
+                _upgraderMenuPresenter =
+                    _instantiator.Instantiate<MainUpgraderMenuPresenter>(new object[] { _upgraderMenu });
+            }
+
+            _upgraderMenuPresenter.Show();
+        }
     }
 }

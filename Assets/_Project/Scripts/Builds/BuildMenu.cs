@@ -18,9 +18,9 @@ namespace _Project.Scripts.Builds
         public event Action TriedBuyFastTower;
         public event Action TriedBuyStrongTower;
 
-        protected override void Start()
+        protected /*override*/ void Start()
         {
-            base.Start();
+            // base.Start(); // TO DO раньше в базовом классе скрывалось меню, теперь нет и по факту override теперь не нужен
 
             SetAvailabilityView(_tMPFastTower, _canBuyFastTower);
             SetAvailabilityView(_tMPStrongTower, _canBuyStrongTower);

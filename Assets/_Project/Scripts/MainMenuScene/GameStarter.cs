@@ -25,6 +25,12 @@ namespace _Project.Scripts.MainMenuScene
             InitializeAll(this.GetCancellationTokenOnDestroy()).Forget();
         }
 
+        private void OnDestroy()
+        {
+            if (_mainMenuPresenter != null)
+                _mainMenuPresenter.OnLoadGame -= LoadGame;
+        }
+
         [Inject]
         public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank,
             MainMenuPresenter mainMenuPresenter)

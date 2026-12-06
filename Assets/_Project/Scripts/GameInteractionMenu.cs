@@ -16,8 +16,8 @@ namespace _Project.Scripts
         protected virtual void Awake() =>
             _canvasGroup = GetComponent<CanvasGroup>();
 
-        protected virtual void Start() =>
-            Hide();
+        // protected virtual void Start() =>
+        //     Hide();  // TO DO Позже почистить. теперь они не должны скрываться при создании
 
         protected virtual void OnDestroy()
         {

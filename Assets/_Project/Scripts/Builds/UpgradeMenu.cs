@@ -19,9 +19,9 @@ namespace _Project.Scripts.Builds
         public event Action TriedUpSpeed;
         public event Action TriedUpForce;
 
-        protected override void Start()
+        protected /*override*/ void Start()
         {
-            base.Start();
+            // base.Start(); // TO DO раньше в базовом классе скрывалось меню, теперь нет и по факту override теперь не нужен
 
             SetAvailabilityView(_tMPHealthier, false);
             SetAvailabilityView(_tMPFaster, false);
