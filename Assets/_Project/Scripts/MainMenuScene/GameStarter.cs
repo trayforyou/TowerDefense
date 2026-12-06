@@ -13,7 +13,7 @@ namespace _Project.Scripts.MainMenuScene
         [SerializeField] private string _gameSceneName = "Game";
         [SerializeField] private LoadingScreen _loadingScreen;
 
-        private MainMenu _startMenu;
+        private MainMenuPresenter _mainMenuPresenter;
         private MetaMoneyBank _metaMoneyBank;
         private FirebaseCreator _firebaseCreator;
 
@@ -26,11 +26,12 @@ namespace _Project.Scripts.MainMenuScene
         }
 
         [Inject]
-        public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank, MainMenu mainMenu)
+        public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank,
+            MainMenuPresenter mainMenuPresenter)
         {
-            _startMenu = mainMenu;
             _metaMoneyBank = metaMoneyBank;
             _firebaseCreator = firebaseCreator;
+            _mainMenuPresenter = mainMenuPresenter;
         }
 
         private async UniTaskVoid InitializeAll(CancellationToken token)
@@ -45,15 +46,9 @@ namespace _Project.Scripts.MainMenuScene
             }
             finally
             {
-                _startMenu.Initialize(_metaMoneyBank);
-                _startMenu.TriedLoadGame += LoadGame;
+                _mainMenuPresenter.OnLoadGame += LoadGame;
                 _loadingScreen.gameObject.SetActive(false);
             }
-        }
-
-        private void OnDestroy()
-        {
-            _startMenu.TriedLoadGame -= LoadGame;
         }
 
         private void LoadGame()

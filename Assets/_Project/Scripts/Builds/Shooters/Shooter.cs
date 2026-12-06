@@ -11,10 +11,10 @@ namespace _Project.Scripts.Builds.Shooters
     {
         private readonly float _multiplierDamage;
         private readonly float _multiplierDelay;
-        
+        private readonly BulletsStorage _bulletsPool;
+
         private CancellationTokenSource _tokenSource;
-        private BulletsStorage _bulletsPool;
-        private Vector3 _shootPoint;
+        private Vector3? _shootPoint;
         private int _currentDelay;
 
         public Shooter(ShooterConfig config, int damage, float shootDelay, Bullet bulletPrefab, float multiplierDamage,
@@ -24,13 +24,12 @@ namespace _Project.Scripts.Builds.Shooters
             _multiplierDelay = multiplierDelay;
             _bulletsPool = new BulletsStorage(bulletPrefab, config, (int)(damage * _multiplierDamage));
             SetShootDelay(shootDelay);
-            _shootPoint = Vector3.zero;
         }
 
         public void Attack(Enemy enemy)
         {
-            if (_shootPoint == Vector3.zero)
-                throw new NullReferenceException(nameof(_shootPoint));
+            if (_shootPoint == null)
+                throw new InvalidOperationException($"{nameof(_shootPoint)} не определен");
 
             _tokenSource.Clear();
             _tokenSource = new CancellationTokenSource();
@@ -60,7 +59,7 @@ namespace _Project.Scripts.Builds.Shooters
                 {
                     tempBullet = _bulletsPool.Get();
                     tempBullet.Releasing += Release;
-                    tempBullet.Shoot(_shootPoint, currentTarget);
+                    tempBullet.Shoot(_shootPoint.Value, currentTarget);
 
                     await UniTask.Delay(_currentDelay, cancellationToken: token);
                 }
@@ -76,7 +75,12 @@ namespace _Project.Scripts.Builds.Shooters
             _bulletsPool.Release(bullet);
         }
 
-        public void SetShootPoint(Vector3 shootPoint) =>
+        public void SetShootPoint(Vector3 shootPoint)
+        {
+            if (_shootPoint.HasValue)
+                throw new InvalidOperationException($"{nameof(_shootPoint)} уже определен!");
+
             _shootPoint = shootPoint;
+        }
     }
 }

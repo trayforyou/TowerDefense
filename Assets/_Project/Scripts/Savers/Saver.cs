@@ -26,8 +26,6 @@ namespace _Project.Scripts.Savers
             
             PlayerPrefs.SetString(key, json);
             PlayerPrefs.Save();
-
-            Debug.Log($"Saved data: {json}");
         }
 
         private T Load<T>(string key) where T : ISaveData, new()

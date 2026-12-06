@@ -11,31 +11,29 @@ namespace _Project.Scripts.MainMenuScene
         [SerializeField] private Button _upgrade;
         [SerializeField] private TextMeshProUGUI _metaCoins;
 
-        private MetaMoneyBank _metaMoneyBank;
-
+        private bool _isInitialized;
+        
         public event Action TriedLoadGame;
         public event Action OnClickUpgrade;
 
         private void OnDestroy()
         {
-            _metaMoneyBank.OnValueChanged -= ChangeValue;
             _start.onClick.RemoveListener(ClickButtonStart);
             _upgrade.onClick.RemoveListener(ClickButtonUpgrade);
         }
-        
-        public void Initialize(MetaMoneyBank bank)
-        {
-            ChangeValue(bank.GetBalance());
-            
-            _metaMoneyBank = bank;
 
-            _metaMoneyBank.OnValueChanged += ChangeValue;
+        public void Initialize()
+        {
+            if (_isInitialized)
+                throw new InvalidOperationException($"{this.name} уже инициализирован");
+
+            _isInitialized = true;
             _start.onClick.AddListener(ClickButtonStart);
             _upgrade.onClick.AddListener(ClickButtonUpgrade);
         }
 
-        private void ChangeValue(int value) => 
-            _metaCoins.text = value.ToString();
+        public void ChangeValue(string value) =>
+            _metaCoins.text = value;
 
         private void ClickButtonStart() =>
             TriedLoadGame?.Invoke();

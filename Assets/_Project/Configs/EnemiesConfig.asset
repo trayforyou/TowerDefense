@@ -15,8 +15,8 @@ MonoBehaviour:
   <SpawnOffset>k__BackingField: 0.5
   <MinEnemyPoolSize>k__BackingField: 5
   <MaxEnemyPoolSize>k__BackingField: 15
-  <WavesDelay>k__BackingField: 15
-  <EnemySpawnDelay>k__BackingField: 5
+  <WavesDelay>k__BackingField: 0
+  <EnemySpawnDelay>k__BackingField: 1
   <EnemySpeed>k__BackingField: 0.5
   <EnemyAttackDelay>k__BackingField: 1
   <EnemyDamage>k__BackingField: 1

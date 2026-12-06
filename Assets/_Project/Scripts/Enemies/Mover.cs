@@ -21,7 +21,7 @@ namespace _Project.Scripts.Enemies
         private void Awake() => 
             _agent = GetComponent<NavMeshAgent>(); // TO DO Если в конструктор добавить NavMeshAgent, то можно будет убрать монобех.
 
-        private void OnDestroy() => 
+        private void OnDisable() => 
             Stop();
 
         public void Stop()
