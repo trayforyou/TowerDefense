@@ -7,7 +7,6 @@ using Zenject;
 
 namespace _Project.Scripts.MainMenuScene
 {
-    //TO DO Класс слишком жирный. Разбить ? 
     public class UpgradeHandler : IDisposable
     {
         private readonly MainMenu _menu;
@@ -17,7 +16,7 @@ namespace _Project.Scripts.MainMenuScene
         private IInstantiator _instantiator;
 
         private bool _isLoading;
-        private MainUpgraderMenu _upgraderMenu; // TO DO MainUpgraderMenu не добавляется в конструктор
+        private MainUpgraderMenu _upgraderMenu;
         private MainUpgraderMenuPresenter _upgraderMenuPresenter;
 
         public UpgradeHandler(MainMenu menu, IAssetLoader assetLoader, Transform canvasTransform,
@@ -59,7 +58,7 @@ namespace _Project.Scripts.MainMenuScene
                 _isLoading = true;
                 CancellationToken token = _tokenSource.Token;
                 MainUpgraderMenu mainUpgraderMenu =
-                    await _assetLoader.InstantiateAsync<MainUpgraderMenu>("MainUpgradeMenu", _canvasTransform);
+                    await _assetLoader.InstantiateAsync<MainUpgraderMenu>("MainUpgradeMenu", _canvasTransform); // TO DO магическая строка
                 _isLoading = false;
 
                 if (token.IsCancellationRequested)

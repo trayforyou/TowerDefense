@@ -23,7 +23,7 @@ namespace _Project.Scripts.Builds.Castles
             Level = 1;
             CurrentCost = startCost;
         }
-
+        
         public bool TryUpgrade(Wallet wallet)
         {
             if (Level >= _maxLevel)

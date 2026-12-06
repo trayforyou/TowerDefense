@@ -15,8 +15,18 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: a1a71cb7a592503499eb2183a089edac
   m_SerializeEntries:
+  - m_GUID: 082d632917623d14a9bec8bf2b8aa678
+    m_Address: EndMenuViewer
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8d70f9e884b82864e83c2217db20bbc6
     m_Address: MainUpgradeMenu
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f8c5ae9a7021b6e4e9e74bebcdd6d58e
+    m_Address: GameUpgradeMenu
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

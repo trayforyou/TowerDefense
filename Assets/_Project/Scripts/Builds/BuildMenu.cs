@@ -29,7 +29,7 @@ namespace _Project.Scripts.Builds
             SubscribeButton(_buttonStrongTower, OnClickBuyStrongTower);
         }
 
-        protected override void OnDestroy()
+        protected void OnDestroy()
         {
             UnsubscribeButton(_buttonFastTower, OnClickBuyFastTower);
             UnsubscribeButton(_buttonStrongTower, OnClickBuyStrongTower);

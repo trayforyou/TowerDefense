@@ -17,11 +17,13 @@ namespace _Project.Scripts.Builds.Castles
         private int _currentDamage;
 
         public event Action OnUpgradeComplete;
+        public event Action<int> HealthCostChanged;
+        public event Action<int>  ForceCostChanged;
+        public event Action<int> SpeedCostChanged;
 
         public int UpgradeCastleCost => _castleConfig.UpgradeCastleCost;
 
-        public CastleUpper(CastleConfig castleConfig, Wallet wallet, Castle castle, Action<int> changeCostUpgradeHealth,
-            Action<int> changeCostUpgradeForce, Action<int> changeCostUpgradeSpeed)
+        public CastleUpper(CastleConfig castleConfig, Wallet wallet, Castle castle)
         {
             _wallet = wallet;
             _castleConfig = castleConfig;
@@ -30,16 +32,15 @@ namespace _Project.Scripts.Builds.Castles
             _castle = castle;
             
             _healthUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier, castle.UpHealth, changeCostUpgradeHealth);
+                castleConfig.CostMultiplier, castle.UpHealth, OnHealthCostChanged);
 
             _forceUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier, UpgradeForce, changeCostUpgradeForce);
+                castleConfig.CostMultiplier, UpgradeForce, OnForceCostChanged);
 
             _speedUpgrade = new Upgrade(castleConfig.UpgradeCastleCost, castleConfig.MaxCastleLevel,
-                castleConfig.CostMultiplier, UpgradeSpeed, changeCostUpgradeSpeed);
-
+                castleConfig.CostMultiplier, UpgradeSpeed, OnSpeedCostChanged);
         }
-
+        
         public int GetHealthUpgradeCost() =>
             _healthUpgrade.CurrentCost;
 
@@ -58,6 +59,15 @@ namespace _Project.Scripts.Builds.Castles
         public void UpCastleSpeed() =>
             ProcessUpgrade(_speedUpgrade);
 
+        private void OnHealthCostChanged(int cost) =>
+            HealthCostChanged?.Invoke(cost);
+
+        private void OnForceCostChanged(int cost) =>
+            ForceCostChanged?.Invoke(cost);
+
+        private void OnSpeedCostChanged(int cost) =>
+            SpeedCostChanged?.Invoke(cost);
+        
         private void ProcessUpgrade(Upgrade upgrade)
         {
             upgrade.TryUpgrade(_wallet);
@@ -80,6 +90,5 @@ namespace _Project.Scripts.Builds.Castles
             _currentDelay /= _castleConfig.UpgradeMultiplier;
             _castle.UpSpeed(_currentDelay);
         }
-
     }
 }

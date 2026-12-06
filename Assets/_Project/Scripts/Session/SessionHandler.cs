@@ -11,29 +11,29 @@ namespace _Project.Scripts.Session
         private readonly Castle _castle;
         private readonly FiringSwitch _firingSwitch;
         private readonly SpawnerCurator _spawnerCurator;
-        private readonly CastleUpHandler _castleUpHandler;
+        private readonly CastleUpgradePresenter _castleUpgradePresenter;
         private readonly BuildHandler _buildHandler;
         private readonly SessionViewer _sessionViewer;
         private readonly MetaMoneyBank _bank;
-        private readonly EndMenuViewer _endMenu;
+        private readonly EndMenuPresenter _endMenu;
         private readonly Wallet _wallet;
 
         public event Action<int> GameEnded;
-        
+
         public SessionHandler(Wallet wallet, Castle castle, FiringSwitch firingSwitch, SpawnerCurator spawnerCurator,
-            CastleUpHandler castleUpHandler, BuildHandler buildHandler, SessionViewer sessionViewer, MetaMoneyBank bank,
-            EndMenuViewer endMenu)
+            CastleUpgradePresenter castleUpgradePresenter, BuildHandler buildHandler, SessionViewer sessionViewer, MetaMoneyBank bank,
+            EndMenuPresenter endMenu)
         {
             _wallet = wallet;
             _endMenu = endMenu;
             _castle = castle;
             _firingSwitch = firingSwitch;
             _spawnerCurator = spawnerCurator;
-            _castleUpHandler = castleUpHandler;
+            _castleUpgradePresenter = castleUpgradePresenter;
             _buildHandler = buildHandler;
             _sessionViewer = sessionViewer;
             _bank = bank;
-            
+
             SubscribeAll();
         }
 
@@ -52,22 +52,21 @@ namespace _Project.Scripts.Session
             _castle.Died -= End;
             _firingSwitch.TurnOff();
             _spawnerCurator.Stop();
-            _castleUpHandler.TurnOff();
+            _castleUpgradePresenter.TurnOff();
             _buildHandler.TurnOff();
             _sessionViewer.Hide();
 
             int reward = _bank.CalculateMoney(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths);
 
             GameEnded?.Invoke(reward);
-            
-            _endMenu.SetValue(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths, reward);
-            _endMenu.Show();
+
+            _endMenu.Show(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths, reward);
         }
-        
+
         private void SubscribeAll()
         {
             _castle.Died += End;
-            _spawnerCurator.WaveNumberChanged += _sessionViewer.ChangeWaveNumberNumber;
+            _spawnerCurator.WaveNumberChanged += _sessionViewer.ChangeWaveNumber;
             _spawnerCurator.TimeChanged += _sessionViewer.ChangeWaveTime;
             _spawnerCurator.ChangedEnemiesCount += _sessionViewer.ChangeEnemiesCount;
             _spawnerCurator.InitializedEnemiesCount += _sessionViewer.InitializeEnemiesCount;
@@ -78,7 +77,7 @@ namespace _Project.Scripts.Session
         private void UnSubscribeAll()
         {
             _castle.Died -= End;
-            _spawnerCurator.WaveNumberChanged -= _sessionViewer.ChangeWaveNumberNumber;
+            _spawnerCurator.WaveNumberChanged -= _sessionViewer.ChangeWaveNumber;
             _spawnerCurator.TimeChanged -= _sessionViewer.ChangeWaveTime;
             _spawnerCurator.ChangedEnemiesCount -= _sessionViewer.ChangeEnemiesCount;
             _spawnerCurator.InitializedEnemiesCount -= _sessionViewer.InitializeEnemiesCount;

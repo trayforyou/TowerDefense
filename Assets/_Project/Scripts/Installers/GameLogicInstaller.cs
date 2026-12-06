@@ -1,5 +1,7 @@
 using _Project.Scripts.Analytics;
 using _Project.Scripts.Analytics.Firebase;
+using _Project.Scripts.AssetLoader;
+using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Builds;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
@@ -18,7 +20,9 @@ namespace _Project.Scripts.Installers
 
         public override void InstallBindings()
         {
+            Container.Bind<IAssetLoader>().To<AddressablesAssetLoader>().AsSingle();
             Container.Bind<Wallet>().AsSingle();
+            Container.Bind<CastleUpper>().AsSingle();
             Container.Bind<FiringSwitch>().AsSingle();
             Container.Bind<GunFactory>().AsSingle();
             Container.Bind<TowerBuilderFactory>().AsSingle();
@@ -28,10 +32,9 @@ namespace _Project.Scripts.Installers
             Container.BindInterfacesAndSelfTo<SpawnerCurator>().AsSingle();
             Container.BindInterfacesAndSelfTo<MoneyCollector>().AsSingle();
             Container.BindInterfacesAndSelfTo<InputDispatcher>().AsSingle();
-            Container.BindInterfacesAndSelfTo<CastleUpHandler>().AsSingle();
             Container.BindInterfacesAndSelfTo<SessionHandler>().AsSingle();
             Container.BindInterfacesAndSelfTo<GameInfoCollector>().AsSingle().NonLazy();
-            Container.BindInterfacesAndSelfTo<SceneChanger>().AsSingle().WithArguments(_menuSceneName);
+            Container.Bind<SceneChanger>().AsSingle().WithArguments(_menuSceneName);
 
             Container.Bind<TowerBuilder>()
                 .WithId(TowerType.StrongTower)
@@ -48,21 +51,10 @@ namespace _Project.Scripts.Installers
                     context.Container.ResolveId<TowerBuilder>(TowerType.StrongTower),
                     context.Container.ResolveId<TowerBuilder>(TowerType.FastTower)))
                 .AsSingle();
-            Container.Bind<CastleUpper>().FromMethod(context =>
-            {
-                UpgradeMenu upgradeMenu = context.Container.Resolve<UpgradeMenu>();
-                return new CastleUpper(
-                    context.Container.Resolve<CastleConfig>(),
-                    context.Container.Resolve<Wallet>(),
-                    context.Container.Resolve<Castle>(),
-                    cost => upgradeMenu.ChangeCostUpgradeHealth(cost),
-                    cost => upgradeMenu.ChangeCostUpgradeForce(cost),
-                    cost => upgradeMenu.ChangeCostUpgradeSpeed(cost));
-            }).AsSingle();
             Container.BindInterfacesAndSelfTo<InteractHandler>().FromMethod(context => new InteractHandler(
                     context.Container.ResolveId<LayerMask>(LayerType.GroundLayer),
                     context.Container.ResolveId<LayerMask>(LayerType.CastleLayer),
-                    context.Container.Resolve<CastleUpHandler>(),
+                    context.Container.Resolve<CastleUpgradePresenter>(),
                     context.Container.Resolve<BuildHandler>(),
                     context.Container.Resolve<Camera>(),
                     context.Container.Resolve<InputDispatcher>()

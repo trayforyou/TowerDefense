@@ -3,41 +3,26 @@ using UnityEngine.SceneManagement;
 
 namespace _Project.Scripts.Session
 {
-    public class SceneChanger : IDisposable
+    public class SceneChanger
     {
         private readonly string _mainMenuScene;
-        private readonly EndMenuViewer _endMenu;
 
         public event Action SceneRestarted;
         public event Action ReturnedToMenu;
 
-        public SceneChanger(EndMenuViewer endMenu, string sceneName)
-        {
-            _endMenu = endMenu;
+        public SceneChanger(string sceneName) => 
             _mainMenuScene = sceneName;
 
-            _endMenu.ButtonRestartClicked += ReloadScene;
-            _endMenu.ButtonMenuClicked += GoToMenu;
-        }
-
-        private void ReloadScene()
+        public void ReloadScene()
         {
-            _endMenu.ButtonRestartClicked -= ReloadScene;
             SceneRestarted?.Invoke();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-        private void GoToMenu()
+        public void GoToMenu()
         {
-            _endMenu.ButtonMenuClicked -= GoToMenu;
             ReturnedToMenu?.Invoke();
             SceneManager.LoadScene(_mainMenuScene);
-        }
-
-        public void Dispose()
-        {
-            _endMenu.ButtonRestartClicked -= ReloadScene;
-            _endMenu.ButtonMenuClicked -= GoToMenu;
         }
     }
 }

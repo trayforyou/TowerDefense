@@ -1,5 +1,4 @@
 using System;
-using _Project.Scripts.Session;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,10 +18,10 @@ namespace _Project.Scripts.Builds
         public event Action TriedUpSpeed;
         public event Action TriedUpForce;
 
-        protected /*override*/ void Start()
+        protected override void Awake()
         {
-            // base.Start(); // TO DO раньше в базовом классе скрывалось меню, теперь нет и по факту override теперь не нужен
-
+            base.Awake();
+            
             SetAvailabilityView(_tMPHealthier, false);
             SetAvailabilityView(_tMPFaster, false);
             SetAvailabilityView(_tMPForce, false);
@@ -32,7 +31,7 @@ namespace _Project.Scripts.Builds
             SubscribeButton(_buttonForce, OnTryUpForce);
         }
 
-        protected override void OnDestroy()
+        protected void OnDestroy()
         {
             UnsubscribeButton(_buttonHealthier, OnTryUpHealth);
             UnsubscribeButton(_buttonFaster, OnTryUpSpeed);

@@ -21,7 +21,7 @@ namespace _Project.Scripts.MainMenuScene
         public event Action OnClickCloseMenu;
         public event Action<MetaUpgradeType> OnClickUpgrade;
 
-        protected override void OnDestroy() =>
+        protected void OnDestroy() =>
             UnSubscribeAll();
 
         [Inject]
