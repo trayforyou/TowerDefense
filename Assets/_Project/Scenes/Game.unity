@@ -15336,10 +15336,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameUIInstaller
   _canvasTransform: {fileID: 982798455}
-  _buildMenuPrefab: {fileID: 5567820343074145128, guid: 33476294abe37a5479340b472163f0fe, type: 3}
-  _upgradeMenuPrefab: {fileID: 3030716086708554853, guid: 54739ae6294034246a32b5bc8761e1f6, type: 3}
-  _endMenuPrefab: {fileID: 4799198517850248851, guid: 038fd3626f1552543baf605fd1c02310, type: 3}
-  _sessionViewerPrefab: {fileID: 5053793773948573582, guid: 96982cfd9ad590f4bb2fbf357a2b3766, type: 3}
+  _sessionViewPrefab: {fileID: 613730105492136747, guid: 6ddc15f0e1444da4795e9bb7cf7fa613, type: 3}
 --- !u!4 &2017250197 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a41fa278112a405439fa6341c421e1d2, type: 3}

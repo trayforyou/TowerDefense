@@ -9,6 +9,7 @@ using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Enemies;
 using _Project.Scripts.ScriptableObjects;
 using _Project.Scripts.Session;
+using _Project.Scripts.UI.Presenters;
 using UnityEngine;
 using Zenject;
 
@@ -43,19 +44,11 @@ namespace _Project.Scripts.Installers
             Container.Bind<TowerBuilder>().WithId(TowerType.FastTower)
                 .FromResolveGetter<TowerBuilderFactory>(factory => factory.CreateTowerBuilder(TowerType.FastTower))
                 .AsCached();
-            Container.BindInterfacesAndSelfTo<BuildHandler>()
-                .FromMethod(context => new BuildHandler(
-                    context.Container.Resolve<Wallet>(),
-                    context.Container.Resolve<BuildValidator>(),
-                    context.Container.Resolve<BuildMenu>(),
-                    context.Container.ResolveId<TowerBuilder>(TowerType.StrongTower),
-                    context.Container.ResolveId<TowerBuilder>(TowerType.FastTower)))
-                .AsSingle();
             Container.BindInterfacesAndSelfTo<InteractHandler>().FromMethod(context => new InteractHandler(
                     context.Container.ResolveId<LayerMask>(LayerType.GroundLayer),
                     context.Container.ResolveId<LayerMask>(LayerType.CastleLayer),
                     context.Container.Resolve<CastleUpgradePresenter>(),
-                    context.Container.Resolve<BuildHandler>(),
+                    context.Container.Resolve<BuildMenuPresenter>(),
                     context.Container.Resolve<Camera>(),
                     context.Container.Resolve<InputDispatcher>()
                 ))

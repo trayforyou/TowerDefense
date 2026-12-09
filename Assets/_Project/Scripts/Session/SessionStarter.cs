@@ -1,4 +1,3 @@
-using _Project.Scripts.Builds;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Savers;
@@ -10,8 +9,6 @@ namespace _Project.Scripts.Session
 {
     public class SessionStarter : MonoBehaviour
     {
-        private BuildMenu _buildMenu;
-        private BuildConfig _buildConfig;
         private Castle _castle;
         private CastleConfig _castleConfig;
         private Saver _saver;
@@ -21,13 +18,10 @@ namespace _Project.Scripts.Session
         private GunFactory _gunFactory;
 
         [Inject]
-        public void Construct(
-            BuildMenu buildMenu, BuildConfig buildConfig, Castle castle, CastleConfig castleConfig, Saver saver,
+        public void Construct(Castle castle, CastleConfig castleConfig, Saver saver,
             MainGrowthCalculator growthCalculator, SessionHandler sessionHandler, GunFactory gunFactory)
         {
             _gunFactory = gunFactory;
-            _buildMenu = buildMenu;
-            _buildConfig = buildConfig;
             _castle = castle;
             _castleConfig = castleConfig;
             _saver = saver;
@@ -35,11 +29,8 @@ namespace _Project.Scripts.Session
             _sessionHandler = sessionHandler;
         }
 
-        private void Awake()
-        {
+        private void Awake() =>
             _levelData = _saver.LoadDataLevels();
-            _buildMenu.SetCostTowers(_buildConfig.FastTowerCost, _buildConfig.StrongTowerCost);
-        }
 
         private void Start()
         {

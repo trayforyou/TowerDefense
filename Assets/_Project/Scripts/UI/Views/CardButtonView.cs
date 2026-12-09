@@ -3,9 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.MainMenuScene
+namespace _Project.Scripts.UI.Views
 {
-    public class CardButton : MonoBehaviour
+    public class CardButtonView : MonoBehaviour
     {
         private const string MultiplySymbol = "X";
         private const string LevelText = "Lvl";

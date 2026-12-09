@@ -3,9 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.Builds
+namespace _Project.Scripts.UI.Views
 {
-    public class BuildMenu : GameInteractionMenu
+    public class BuildInteractableMenuView : GameInteractableMenu
     {
         [SerializeField] private Button _buttonFastTower;
         [SerializeField] private TextMeshProUGUI _tMPFastTower;
@@ -18,10 +18,10 @@ namespace _Project.Scripts.Builds
         public event Action TriedBuyFastTower;
         public event Action TriedBuyStrongTower;
 
-        protected /*override*/ void Start()
+        protected override void Awake()
         {
-            // base.Start(); // TO DO раньше в базовом классе скрывалось меню, теперь нет и по факту override теперь не нужен
-
+            base.Awake();
+            
             SetAvailabilityView(_tMPFastTower, _canBuyFastTower);
             SetAvailabilityView(_tMPStrongTower, _canBuyStrongTower);
 
@@ -50,7 +50,7 @@ namespace _Project.Scripts.Builds
             SetAvailabilityView(_tMPFastTower, value);
         }
 
-        public void SetCanBuyStrongTower(bool value)
+        public void SetCanBuyStrongTower(bool value) // TO DO логика во VIEW
         {
             if (_canBuyStrongTower == value)
                 return;

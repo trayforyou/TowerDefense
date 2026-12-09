@@ -1,9 +1,9 @@
 using TMPro;
 using UnityEngine;
 
-namespace _Project.Scripts.Session
+namespace _Project.Scripts.UI.Views
 {
-    public class SessionViewer : MonoBehaviour
+    public class SessionView : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI _wavesCount;
         [SerializeField] private TextMeshProUGUI _moneyInfo;

@@ -2,10 +2,10 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts
+namespace _Project.Scripts.UI
 {
     [RequireComponent(typeof(CanvasGroup))]
-    public abstract class GameInteractionMenu : MonoBehaviour
+    public abstract class GameInteractableMenu : MonoBehaviour
     {
         protected const string CurrencySymbol = "$";
 

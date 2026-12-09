@@ -3,6 +3,8 @@ using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Enemies;
+using _Project.Scripts.UI.Presenters;
+using _Project.Scripts.UI.Views;
 
 namespace _Project.Scripts.Session
 {
@@ -12,8 +14,8 @@ namespace _Project.Scripts.Session
         private readonly FiringSwitch _firingSwitch;
         private readonly SpawnerCurator _spawnerCurator;
         private readonly CastleUpgradePresenter _castleUpgradePresenter;
-        private readonly BuildHandler _buildHandler;
-        private readonly SessionViewer _sessionViewer;
+        private readonly BuildMenuPresenter _buildMenuPresenter;
+        private readonly SessionView _sessionView;
         private readonly MetaMoneyBank _bank;
         private readonly EndMenuPresenter _endMenu;
         private readonly Wallet _wallet;
@@ -21,7 +23,7 @@ namespace _Project.Scripts.Session
         public event Action<int> GameEnded;
 
         public SessionHandler(Wallet wallet, Castle castle, FiringSwitch firingSwitch, SpawnerCurator spawnerCurator,
-            CastleUpgradePresenter castleUpgradePresenter, BuildHandler buildHandler, SessionViewer sessionViewer, MetaMoneyBank bank,
+            CastleUpgradePresenter castleUpgradePresenter, BuildMenuPresenter buildMenuPresenter, SessionView sessionView, MetaMoneyBank bank,
             EndMenuPresenter endMenu)
         {
             _wallet = wallet;
@@ -30,8 +32,8 @@ namespace _Project.Scripts.Session
             _firingSwitch = firingSwitch;
             _spawnerCurator = spawnerCurator;
             _castleUpgradePresenter = castleUpgradePresenter;
-            _buildHandler = buildHandler;
-            _sessionViewer = sessionViewer;
+            _buildMenuPresenter = buildMenuPresenter;
+            _sessionView = sessionView;
             _bank = bank;
 
             SubscribeAll();
@@ -39,7 +41,7 @@ namespace _Project.Scripts.Session
 
         public void Start()
         {
-            _sessionViewer.Show();
+            _sessionView.Show();
             _spawnerCurator.StartWave();
             _wallet.RefreshInfo();
         }
@@ -53,8 +55,8 @@ namespace _Project.Scripts.Session
             _firingSwitch.TurnOff();
             _spawnerCurator.Stop();
             _castleUpgradePresenter.TurnOff();
-            _buildHandler.TurnOff();
-            _sessionViewer.Hide();
+            _buildMenuPresenter.TurnOff();
+            _sessionView.Hide();
 
             int reward = _bank.CalculateMoney(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths);
 
@@ -66,23 +68,23 @@ namespace _Project.Scripts.Session
         private void SubscribeAll()
         {
             _castle.Died += End;
-            _spawnerCurator.WaveNumberChanged += _sessionViewer.ChangeWaveNumber;
-            _spawnerCurator.TimeChanged += _sessionViewer.ChangeWaveTime;
-            _spawnerCurator.ChangedEnemiesCount += _sessionViewer.ChangeEnemiesCount;
-            _spawnerCurator.InitializedEnemiesCount += _sessionViewer.InitializeEnemiesCount;
-            _castle.ValueChanged += _sessionViewer.ChangeHealthInfo;
-            _wallet.ValueChanged += _sessionViewer.ChangeCountMoney;
+            _spawnerCurator.WaveNumberChanged += _sessionView.ChangeWaveNumber;
+            _spawnerCurator.TimeChanged += _sessionView.ChangeWaveTime;
+            _spawnerCurator.ChangedEnemiesCount += _sessionView.ChangeEnemiesCount;
+            _spawnerCurator.InitializedEnemiesCount += _sessionView.InitializeEnemiesCount;
+            _castle.ValueChanged += _sessionView.ChangeHealthInfo;
+            _wallet.ValueChanged += _sessionView.ChangeCountMoney;
         }
 
         private void UnSubscribeAll()
         {
             _castle.Died -= End;
-            _spawnerCurator.WaveNumberChanged -= _sessionViewer.ChangeWaveNumber;
-            _spawnerCurator.TimeChanged -= _sessionViewer.ChangeWaveTime;
-            _spawnerCurator.ChangedEnemiesCount -= _sessionViewer.ChangeEnemiesCount;
-            _spawnerCurator.InitializedEnemiesCount -= _sessionViewer.InitializeEnemiesCount;
-            _castle.ValueChanged -= _sessionViewer.ChangeHealthInfo;
-            _wallet.ValueChanged -= _sessionViewer.ChangeCountMoney;
+            _spawnerCurator.WaveNumberChanged -= _sessionView.ChangeWaveNumber;
+            _spawnerCurator.TimeChanged -= _sessionView.ChangeWaveTime;
+            _spawnerCurator.ChangedEnemiesCount -= _sessionView.ChangeEnemiesCount;
+            _spawnerCurator.InitializedEnemiesCount -= _sessionView.InitializeEnemiesCount;
+            _castle.ValueChanged -= _sessionView.ChangeHealthInfo;
+            _wallet.ValueChanged -= _sessionView.ChangeCountMoney;
         }
     }
 }

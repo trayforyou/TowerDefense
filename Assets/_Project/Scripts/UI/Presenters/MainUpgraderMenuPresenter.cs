@@ -1,22 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 using _Project.Scripts.ScriptableObjects;
+using _Project.Scripts.UI.Views;
 
-namespace _Project.Scripts.MainMenuScene
+namespace _Project.Scripts.UI.Presenters
 {
     public class MainUpgraderMenuPresenter : IDisposable
     {
-        private MainUpgraderMenu _menu;
-        private MetaLevelController _levelController;
-        private MainGrowthCalculator _calculator;
-        private MetaMoneyBank _bank;
+        private readonly MainUpgraderMenuView _menuView;
+        private readonly MetaLevelController _levelController;
+        private readonly MainGrowthCalculator _calculator;
+        private readonly MetaMoneyBank _bank;
         private readonly IReadOnlyDictionary<MetaUpgradeType, int> _upgradePrices;
 
-        public MainUpgraderMenuPresenter(MainUpgraderMenu mainUpgraderMenu, MetaLevelController metaLevelController,
+        public MainUpgraderMenuPresenter(MainUpgraderMenuView mainUpgraderMenuView, MetaLevelController metaLevelController,
             MainGrowthCalculator mainGrowthCalculator, MetaMoneyBank metaMoneyBank, LevelConfig levelConfig)
         {
             _upgradePrices = levelConfig.UpgradePrices;
-            _menu = mainUpgraderMenu;
+            _menuView = mainUpgraderMenuView;
             _levelController = metaLevelController;
             _calculator = mainGrowthCalculator;
             _bank = metaMoneyBank;
@@ -30,30 +31,30 @@ namespace _Project.Scripts.MainMenuScene
         {
             ChangeOpportunitiesBuy(_bank.GetBalance());
             _levelController.InvokeAllLevels();
-            _menu.Show();
+            _menuView.Show();
         }
 
-        private void CloseMenu() =>
-            _menu.Hide();
+        private void CloseMenuView() =>
+            _menuView.Hide();
 
         private void ChangeOpportunitiesBuy(int count)
         {
             foreach (var pair in _upgradePrices)
-                _menu.SetCanBuy(pair.Key, count >= pair.Value);
+                _menuView.SetCanBuy(pair.Key, count >= pair.Value);
         }
 
         private void SubscribeUpgraderMenu()
         {
-            _menu.OnClickCloseMenu += CloseMenu;
-            _menu.OnClickUpgrade += Upgrade;
+            _menuView.OnClickCloseMenu += CloseMenuView;
+            _menuView.OnClickUpgrade += Upgrade;
             _levelController.OnLevelChanged += ChangeLevel;
             _bank.OnValueChanged += ChangeOpportunitiesBuy;
         }
 
         private void UnsubscribeUpgraderMenu()
         {
-            _menu.OnClickCloseMenu -= CloseMenu;
-            _menu.OnClickUpgrade -= Upgrade;
+            _menuView.OnClickCloseMenu -= CloseMenuView;
+            _menuView.OnClickUpgrade -= Upgrade;
             _levelController.OnLevelChanged -= ChangeLevel;
             _bank.OnValueChanged -= ChangeOpportunitiesBuy;
         }
@@ -65,6 +66,6 @@ namespace _Project.Scripts.MainMenuScene
         }
 
         private void ChangeLevel(MetaUpgradeType type, int level) =>
-            _menu.SetLevel(type, level, _calculator.GetMultiply(type, level));
+            _menuView.SetLevel(type, level, _calculator.GetMultiply(type, level));
     }
 }

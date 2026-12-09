@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Threading;
 using _Project.Scripts.AssetLoader;
+using _Project.Scripts.UI.Presenters;
+using _Project.Scripts.UI.Views;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
@@ -9,17 +11,17 @@ namespace _Project.Scripts.MainMenuScene
 {
     public class UpgradeHandler : IDisposable
     {
-        private readonly MainMenu _menu;
+        private readonly MainMenuView _menuView;
         private readonly Transform _canvasTransform;
         private readonly IAssetLoader _assetLoader;
         private readonly CancellationTokenSource _tokenSource;
         private IInstantiator _instantiator;
 
         private bool _isLoading;
-        private MainUpgraderMenu _upgraderMenu;
+        private MainUpgraderMenuView _upgraderMenuView;
         private MainUpgraderMenuPresenter _upgraderMenuPresenter;
 
-        public UpgradeHandler(MainMenu menu, IAssetLoader assetLoader, Transform canvasTransform,
+        public UpgradeHandler(MainMenuView menuView, IAssetLoader assetLoader, Transform canvasTransform,
             IInstantiator instantiator)
         {
             _tokenSource = new CancellationTokenSource();
@@ -27,25 +29,25 @@ namespace _Project.Scripts.MainMenuScene
             _assetLoader = assetLoader;
             _instantiator = instantiator;
             _canvasTransform = canvasTransform;
-            _menu = menu;
+            _menuView = menuView;
 
-            _menu.OnClickUpgrade += OpenUpgraderMenu;
+            _menuView.OnClickUpgrade += OpenUpgraderMenuView;
         }
 
         public void Dispose()
         {
             _tokenSource?.Clear();
 
-            if (_upgraderMenu != null)
+            if (_upgraderMenuView != null)
             {
                 _upgraderMenuPresenter?.Dispose();
-                _assetLoader.ReleaseInstance(_upgraderMenu.gameObject);
+                _assetLoader.ReleaseInstance(_upgraderMenuView.gameObject);
             }
 
-            _menu.OnClickUpgrade -= OpenUpgraderMenu;
+            _menuView.OnClickUpgrade -= OpenUpgraderMenuView;
         }
 
-        private void OpenUpgraderMenu() =>
+        private void OpenUpgraderMenuView() =>
             OpenUpgraderMenuAsync().Forget();
 
         private async UniTaskVoid OpenUpgraderMenuAsync()
@@ -53,23 +55,23 @@ namespace _Project.Scripts.MainMenuScene
             if (_isLoading)
                 return;
 
-            if (_upgraderMenu == null)
+            if (_upgraderMenuView == null)
             {
                 _isLoading = true;
                 CancellationToken token = _tokenSource.Token;
-                MainUpgraderMenu mainUpgraderMenu =
-                    await _assetLoader.InstantiateAsync<MainUpgraderMenu>("MainUpgradeMenu", _canvasTransform); // TO DO магическая строка
+                MainUpgraderMenuView mainUpgraderMenuView =
+                    await _assetLoader.InstantiateAsync<MainUpgraderMenuView>("MainUpgradeMenu", _canvasTransform); // TO DO магическая строка
                 _isLoading = false;
 
                 if (token.IsCancellationRequested)
                 {
-                    _assetLoader.ReleaseInstance(mainUpgraderMenu.gameObject);
+                    _assetLoader.ReleaseInstance(mainUpgraderMenuView.gameObject);
                     return;
                 }
 
-                _upgraderMenu = mainUpgraderMenu;
+                _upgraderMenuView = mainUpgraderMenuView;
                 _upgraderMenuPresenter =
-                    _instantiator.Instantiate<MainUpgraderMenuPresenter>(new object[] { _upgraderMenu });
+                    _instantiator.Instantiate<MainUpgraderMenuPresenter>(new object[] { _upgraderMenuView });
             }
 
             _upgraderMenuPresenter.Show();

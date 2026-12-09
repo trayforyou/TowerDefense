@@ -3,16 +3,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.Session
+namespace _Project.Scripts.UI.Views
 {
-    public class EndMenuViewer : MonoBehaviour
+    public class EndMenuViewer : GameInteractableMenu
     {
-        [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private Button _restart;
         [SerializeField] private Button _menu;
         [SerializeField] private TextMeshProUGUI _waves;
         [SerializeField] private TextMeshProUGUI _enemiesKilled;
-        [SerializeField] private TextMeshProUGUI _moneyPerSession;
+        [SerializeField] private TextMeshProUGUI _moneyPerSession; 
 
         private string _wavesText;
         private string _enemiesKilledText;
@@ -21,8 +20,10 @@ namespace _Project.Scripts.Session
         public event Action ButtonRestartClicked;
         public event Action ButtonMenuClicked;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            
             _wavesText = _waves.text;
             _enemiesKilledText = _enemiesKilled.text;
             _moneyPerSessionText = _moneyPerSession.text;
@@ -44,12 +45,6 @@ namespace _Project.Scripts.Session
             _enemiesKilled.text = _enemiesKilledText + enemies;
             _moneyPerSession.text = _moneyPerSessionText + currency;
         }
-
-        public void Show() =>
-            _canvasGroup.Show();
-
-        private void Hide() =>
-            _canvasGroup.Hide();
 
         private void RestartScene() =>
             ButtonRestartClicked?.Invoke();

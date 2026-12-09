@@ -601,6 +601,7 @@ GameObject:
   - component: {fileID: 1100279011}
   - component: {fileID: 1100279010}
   - component: {fileID: 1100279012}
+  - component: {fileID: 1100279013}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -681,6 +682,18 @@ MonoBehaviour:
   _start: {fileID: 807189055}
   _upgrade: {fileID: 40389626}
   _metaCoins: {fileID: 1766939292}
+--- !u!225 &1100279013
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100279007}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1138483914
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,7 +1500,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5444e8d1c0c39ca4f97d1fed16beed4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuInstaller
-  _mainMenu: {fileID: 1100279012}
+  mainMenuView: {fileID: 1100279012}
   _canvasTransform: {fileID: 1276943933}
   _gameStarter: {fileID: 1138483915}
 --- !u!1 &2106486910

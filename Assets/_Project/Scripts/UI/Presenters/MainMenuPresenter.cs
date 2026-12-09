@@ -1,19 +1,20 @@
 ﻿using System;
+using _Project.Scripts.UI.Views;
 
-namespace _Project.Scripts.MainMenuScene
+namespace _Project.Scripts.UI.Presenters
 {
     public class MainMenuPresenter : IDisposable
     {
-        private readonly MainMenu _mainMenu;
+        private readonly MainMenuView _mainMenuView;
         private readonly MetaMoneyBank _metaMoneyBank;
 
         public event Action OnLoadGame;
 
-        public MainMenuPresenter(MainMenu menu, MetaMoneyBank metaMoneyBank)
+        public MainMenuPresenter(MainMenuView menuView, MetaMoneyBank metaMoneyBank)
         {
             _metaMoneyBank = metaMoneyBank;
-            _mainMenu = menu;
-            _mainMenu.Initialize();
+            _mainMenuView = menuView;
+            _mainMenuView.Initialize();
             ChangeValue(_metaMoneyBank.GetBalance());
             SubscribeAll();
         }
@@ -21,17 +22,17 @@ namespace _Project.Scripts.MainMenuScene
         public void Dispose()
         {
             _metaMoneyBank.OnValueChanged -= ChangeValue;
-            _mainMenu.TriedLoadGame -= LoadGame;
+            _mainMenuView.TriedLoadGame -= LoadGame;
         }
         
         private void SubscribeAll()
         {
-            _mainMenu.TriedLoadGame += LoadGame;
+            _mainMenuView.TriedLoadGame += LoadGame;
             _metaMoneyBank.OnValueChanged += ChangeValue;
         }
 
         private void ChangeValue(int newValue) =>
-            _mainMenu.ChangeValue(newValue.ToString());
+            _mainMenuView.ChangeValue(newValue.ToString());
 
         private void LoadGame() =>
             OnLoadGame?.Invoke();

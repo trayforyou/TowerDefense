@@ -3,6 +3,7 @@ using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Enemies;
 using _Project.Scripts.Session;
+using _Project.Scripts.UI.Presenters;
 
 namespace _Project.Scripts.Analytics
 {
@@ -16,7 +17,7 @@ namespace _Project.Scripts.Analytics
         private readonly EnemySpawner _enemySpawner;
         private readonly BuildValidator _buildValidator;
         private readonly Wallet _wallet;
-        private readonly BuildHandler _buildHandler;
+        private readonly BuildMenuPresenter _buildMenuPresenter;
         private readonly Castle _castle;
         private readonly CastleHealth _castleHealth;
         private readonly SessionHandler _sessionHandler;
@@ -25,14 +26,14 @@ namespace _Project.Scripts.Analytics
         private readonly MetaMoneyBank _metaMoneyBank;
 
         public GameInfoCollector(IGameInfoDispatcher infoDispatcher, SpawnerCurator spawnerCurator,
-            EnemySpawner enemySpawner, BuildValidator buildValidator, Wallet wallet, BuildHandler buildHandler,
+            EnemySpawner enemySpawner, BuildValidator buildValidator, Wallet wallet, BuildMenuPresenter buildMenuPresenter,
             Castle castle, SessionHandler sessionHandler, SceneChanger sceneChanger,
             MetaMoneyBank metaMoneyBank)
         {
             _metaMoneyBank = metaMoneyBank;
             _sceneChanger = sceneChanger;
             _sessionHandler = sessionHandler;
-            _buildHandler = buildHandler;
+            _buildMenuPresenter = buildMenuPresenter;
             _castle = castle;
             _wallet = wallet;
             _enemySpawner = enemySpawner;
@@ -47,9 +48,9 @@ namespace _Project.Scripts.Analytics
         {
             _enemySpawner.StartedNewWave -= WaveStart;
             _enemySpawner.WaveEnded -= WaveComplete;
-            _buildHandler.TowerBuilt -= TowerBuild;
-            _buildHandler.TooCloseRejected -= RejectTooClose;
-            _buildHandler.NoMoneyRejected -= RejectNoMoney;
+            _buildMenuPresenter.TowerBuilt -= TowerBuildMenu;
+            _buildMenuPresenter.TooCloseRejected -= RejectTooClose;
+            _buildMenuPresenter.NoMoneyRejected -= RejectNoMoney;
             _castle.Damaged -= DamageCastle;
             _sessionHandler.GameEnded -= EndGame;
             _sceneChanger.SceneRestarted -= RestartSession;
@@ -60,9 +61,9 @@ namespace _Project.Scripts.Analytics
         {
             _enemySpawner.StartedNewWave += WaveStart;
             _enemySpawner.WaveEnded += WaveComplete;
-            _buildHandler.TowerBuilt += TowerBuild;
-            _buildHandler.TooCloseRejected += RejectTooClose;
-            _buildHandler.NoMoneyRejected += RejectNoMoney;
+            _buildMenuPresenter.TowerBuilt += TowerBuildMenu;
+            _buildMenuPresenter.TooCloseRejected += RejectTooClose;
+            _buildMenuPresenter.NoMoneyRejected += RejectNoMoney;
             _castle.Damaged += DamageCastle;
             _sessionHandler.GameEnded += EndGame;
             _sceneChanger.SceneRestarted += RestartSession;
@@ -91,7 +92,7 @@ namespace _Project.Scripts.Analytics
         private void WaveStart(int enemiesCount) =>
             _dispatcher.SendInfoWaveStarted(_spawnerCurator.WaveNumber, enemiesCount);
 
-        private void TowerBuild(int cost) =>
+        private void TowerBuildMenu(int cost) =>
             _dispatcher.SendInfoTowerBuilt(_spawnerCurator.WaveNumber, cost, _wallet.Count,
                 _buildValidator.TowersBuilt);
 

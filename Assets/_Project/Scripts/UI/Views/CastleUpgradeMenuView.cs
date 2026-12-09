@@ -3,9 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.Builds
+namespace _Project.Scripts.UI.Views
 {
-    public class UpgradeMenu : GameInteractionMenu
+    public class CastleUpgradeMenuView : GameInteractableMenu
     {
         [SerializeField] private Button _buttonHealthier;
         [SerializeField] private Button _buttonFaster;
@@ -36,13 +36,6 @@ namespace _Project.Scripts.Builds
             UnsubscribeButton(_buttonHealthier, OnTryUpHealth);
             UnsubscribeButton(_buttonFaster, OnTryUpSpeed);
             UnsubscribeButton(_buttonForce, OnTryUpForce);
-        }
-
-        public void SetStartCost(int cost)
-        {
-            SetCostText(_tMPHealthier, cost);
-            SetCostText(_tMPFaster, cost);
-            SetCostText(_tMPForce, cost);
         }
 
         public void ChangeCostUpgradeHealth(int cost) =>

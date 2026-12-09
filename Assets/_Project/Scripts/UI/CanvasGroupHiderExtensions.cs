@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _Project.Scripts
+namespace _Project.Scripts.UI
 {
     public static class CanvasGroupHiderExtensions
     {

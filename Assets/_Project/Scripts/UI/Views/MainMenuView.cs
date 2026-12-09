@@ -3,17 +3,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _Project.Scripts.MainMenuScene
+namespace _Project.Scripts.UI.Views
 {
-    public class MainMenu : MonoBehaviour
+    public class MainMenuView : MonoBehaviour
     {
         [SerializeField] private Button _start;
         [SerializeField] private Button _upgrade;
         [SerializeField] private TextMeshProUGUI _metaCoins;
 
         private bool _isInitialized;
-        
-        public event Action TriedLoadGame;
+
+        public event Action TriedLoadGame; 
         public event Action OnClickUpgrade;
 
         private void OnDestroy()
