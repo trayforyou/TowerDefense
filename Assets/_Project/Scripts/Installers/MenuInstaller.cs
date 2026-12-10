@@ -27,7 +27,7 @@ namespace _Project.Scripts.Installers
             Container.Bind<MainMenuView>().FromInstance(mainMenuView).AsSingle();
             Container.Bind<GameStarter>().FromInstance(_gameStarter).AsSingle();
             Container.BindInterfacesAndSelfTo<MenuInfoCollector>().AsSingle().NonLazy();
-            Container.BindInterfacesAndSelfTo<UpgradeHandler>().AsSingle().WithArguments(_canvasTransform).NonLazy();
+            Container.BindInterfacesAndSelfTo<UpgradeHandler>().AsSingle().NonLazy(); 
         }
     }
 }

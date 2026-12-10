@@ -12,7 +12,7 @@ namespace _Project.Scripts.Installers
     {
         [SerializeField] private Transform _canvasTransform;
         [SerializeField] private SessionView _sessionViewPrefab;
-
+        
         public override void InstallBindings()
         {
             Container.Bind(typeof(AsyncViewContainer<>)).AsTransient().WithArguments(_canvasTransform);
@@ -23,7 +23,8 @@ namespace _Project.Scripts.Installers
                     context.Container.Resolve<BuildValidator>(),
                     context.Container.Resolve<AsyncViewContainer<BuildInteractableMenuView>>(),
                     context.Container.ResolveId<TowerBuilder>(TowerType.StrongTower),
-                    context.Container.ResolveId<TowerBuilder>(TowerType.FastTower)))
+                    context.Container.ResolveId<TowerBuilder>(TowerType.FastTower),
+                    context.Container.Resolve<AddressableKeysContainer>()))
                 .AsSingle();
             Container.BindInterfacesAndSelfTo<CastleUpgradePresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<EndMenuPresenter>().AsSingle();

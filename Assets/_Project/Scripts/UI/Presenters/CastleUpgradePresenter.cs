@@ -13,13 +13,14 @@ namespace _Project.Scripts.UI.Presenters
         private readonly Wallet _wallet;
         private readonly CancellationTokenSource _tokenSource;
         private readonly AsyncViewContainer<CastleUpgradeMenuView> _viewContainer;
-
+        private readonly string _keyView;
 
         public bool IsActive => _viewContainer.View != null && _viewContainer.View.IsActive;
 
         public CastleUpgradePresenter(CastleUpper castleUpper, Wallet wallet,
-            AsyncViewContainer<CastleUpgradeMenuView> viewContainer)
+            AsyncViewContainer<CastleUpgradeMenuView> viewContainer, AddressableKeysContainer keysContainer)
         {
+            _keyView = keysContainer.GameUpgradeMenu;
             _tokenSource = new CancellationTokenSource();
             _wallet = wallet;
             _castleUpper = castleUpper;
@@ -74,8 +75,7 @@ namespace _Project.Scripts.UI.Presenters
         {
             if (_viewContainer.View == null)
             {
-                // TO DO магическая строка
-                if (await _viewContainer.TryInitializeInteractiveView("GameUpgradeMenu", _tokenSource.Token) == false)
+                if (await _viewContainer.TryInitializeInteractiveView(_keyView, _tokenSource.Token) == false)
                     return;
 
                 _viewContainer.View.TriedUpHealth += UpCastleHealth;

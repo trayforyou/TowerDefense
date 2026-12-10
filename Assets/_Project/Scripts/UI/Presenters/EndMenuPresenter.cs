@@ -10,11 +10,13 @@ namespace _Project.Scripts.UI.Presenters
     {
         private readonly AsyncViewContainer<EndMenuViewer> _viewContainer;
         private readonly SceneChanger _sceneChanger;
+        private readonly string _viewKey;
 
         private CancellationTokenSource _tokenSource;
 
-        public EndMenuPresenter(SceneChanger sceneChanger, AsyncViewContainer<EndMenuViewer> viewContainer)
+        public EndMenuPresenter(SceneChanger sceneChanger, AsyncViewContainer<EndMenuViewer> viewContainer, AddressableKeysContainer keysContainer)
         {
+            _viewKey = keysContainer.EndMenuViewer;
             _viewContainer = viewContainer;
             _sceneChanger = sceneChanger;
             _tokenSource = new CancellationTokenSource();
@@ -40,8 +42,7 @@ namespace _Project.Scripts.UI.Presenters
         {
             if (_viewContainer.View == null)
             {
-                // TO DO магическая строка
-                if (await _viewContainer.TryInitializeInteractiveView("EndMenuViewer", _tokenSource.Token) == false)
+                if (await _viewContainer.TryInitializeInteractiveView(_viewKey, _tokenSource.Token) == false)
                     return;
 
                 _viewContainer.View.ButtonMenuClicked += OnMenuClicked;

@@ -1,5 +1,4 @@
 using _Project.Scripts.Analytics.Firebase;
-using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Savers;
 using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
@@ -14,6 +13,7 @@ namespace _Project.Scripts.Installers
 
         public override void InstallBindings()
         {
+            Container.Bind<AddressableKeysContainer>().AsSingle();
             Container.Bind<FirebaseCreator>().AsSingle();
             Container.Bind<Saver>().AsSingle();
             Container.Bind<MetaMoneyBank>().AsSingle();

@@ -16,8 +16,8 @@ namespace _Project.Scripts.UI.Presenters
         private readonly Wallet _wallet;
         private readonly CancellationTokenSource _tokenSource;
         private readonly AsyncViewContainer<BuildInteractableMenuView> _viewContainer;
+        private readonly string _viewKey;
         private Vector3 _buildPosition;
-
         public event Action<int> TowerBuilt;
         public event Action TooCloseRejected;
         public event Action NoMoneyRejected;
@@ -25,9 +25,11 @@ namespace _Project.Scripts.UI.Presenters
         public bool IsActive => _viewContainer.View != null && _viewContainer.View.IsActive;
 
         public BuildMenuPresenter(Wallet wallet, BuildValidator validator,
-            AsyncViewContainer<BuildInteractableMenuView> viewContainer, TowerBuilder strongBuilder, TowerBuilder fastBuilder)
+            AsyncViewContainer<BuildInteractableMenuView> viewContainer, TowerBuilder strongBuilder,
+            TowerBuilder fastBuilder, AddressableKeysContainer keysContainer)
         {
             _tokenSource = new CancellationTokenSource();
+            _viewKey = keysContainer.BuildMenu;
             _viewContainer = viewContainer;
             _fastTowerBuilder = fastBuilder;
             _strongTowerBuilder = strongBuilder;
@@ -55,8 +57,7 @@ namespace _Project.Scripts.UI.Presenters
         {
             if (_viewContainer.View == null)
             {
-                // TO DO магическая строка
-                if (await _viewContainer.TryInitializeInteractiveView("BuildMenu", _tokenSource.Token) == false) 
+                if (await _viewContainer.TryInitializeInteractiveView(_viewKey, _tokenSource.Token) == false)
                     return;
 
                 _viewContainer.View.TriedBuyStrongTower += BuildStrongTower;
