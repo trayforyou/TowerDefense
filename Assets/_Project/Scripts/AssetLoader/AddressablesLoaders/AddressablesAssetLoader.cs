@@ -25,11 +25,28 @@ namespace _Project.Scripts.AssetLoader.AddressablesLoader
             ReleaseInstance(instance);
             throw new InvalidOperationException($"Unable to instantiate {typeof(T).Name} with key {key}");
         }
+        
+        public async UniTask<T> LoadAssetAsync<T>(string key) where T : Component
+        {
+            GameObject prefab = await Addressables.LoadAssetAsync<GameObject>(key).ToUniTask();
+            
+            if(prefab.TryGetComponent(out T component))
+                return component;
+            
+            ReleaseAsset(prefab);
+            throw new InvalidOperationException($"Unable to instantiate {typeof(T).Name} with key {key}");
+        }
 
         public void ReleaseInstance(GameObject instance)
         {
             if (instance != null)
                 Addressables.ReleaseInstance(instance);
+        }
+
+        public void ReleaseAsset(GameObject asset)
+        {
+            if(asset != null)
+                Addressables.Release(asset);
         }
     }
 }

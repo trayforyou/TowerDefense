@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.UI;
 using _Project.Scripts.UI.Presenters;
 using _Project.Scripts.UI.Views;

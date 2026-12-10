@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace _Project.Scripts.Enemies
 {
-    public class EnemyAttacker : MonoBehaviour // TO DO можно убрать монобех
+    public class EnemyAttacker : MonoBehaviour
     {
         private EnemiesConfig _config;
         private Castle _castle;

@@ -1,3 +1,4 @@
+using _Project.Scripts.AssetLoader;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Builds.Towers;
@@ -10,11 +11,6 @@ namespace _Project.Scripts.Installers
     public class GameEntitiesInstaller : MonoInstaller
     {
         [SerializeField] private Camera _camera;
-        [SerializeField] private Enemy _enemyPrefab;
-        [SerializeField] private Castle _castlePrefab;
-        [SerializeField] private Tower _fastTowerPrefab;
-        [SerializeField] private Tower _strongTowerPrefab;
-        [SerializeField] private Bullet _bulletPrefab;
         [SerializeField] private LayerMask _groundLayer;
         [SerializeField] private LayerMask _castleLayer;
         
@@ -22,10 +18,12 @@ namespace _Project.Scripts.Installers
         {
             Container.Bind<Camera>().FromInstance(_camera).AsSingle();
             Container.Bind<CastlePlacer>().AsTransient();
-            Container.Bind<Enemy>().FromInstance(_enemyPrefab).AsSingle();
-            Container.Bind<Bullet>().FromInstance(_bulletPrefab).AsSingle();
-            Container.Bind<Tower>().WithId(TowerType.StrongTower).FromInstance(_strongTowerPrefab).AsCached();
-            Container.Bind<Tower>().WithId(TowerType.FastTower).FromInstance(_fastTowerPrefab).AsCached();
+            Container.Bind<Enemy>().FromResolveGetter<BattleAssetsStorage>(storage => storage.EnemyPrefab).AsSingle();
+            Container.Bind<Bullet>().FromResolveGetter<BattleAssetsStorage>(storage => storage.BulletPrefab).AsSingle();
+            Container.Bind<Tower>().WithId(TowerType.StrongTower)
+                .FromResolveGetter<BattleAssetsStorage>(storage => storage.StrongTowerPrefab).AsCached();
+            Container.Bind<Tower>().WithId(TowerType.FastTower)
+                .FromResolveGetter<BattleAssetsStorage>(storage => storage.FastTowerPrefab).AsCached();
             Container.Bind<LayerMask>().WithId(LayerType.GroundLayer).FromInstance(_groundLayer).AsCached();
             Container.Bind<LayerMask>().WithId(LayerType.CastleLayer).FromInstance(_castleLayer).AsCached();
             Container.Bind<Castle>()
@@ -33,7 +31,8 @@ namespace _Project.Scripts.Installers
                 {
                     CastlePlacer placer = context.Container.Resolve<CastlePlacer>();
                     Camera camera = context.Container.Resolve<Camera>();
-                    return placer.PlaceAtScreenCenter(_castlePrefab, camera, _groundLayer);
+                    BattleAssetsStorage storage = context.Container.Resolve<BattleAssetsStorage>();
+                    return placer.PlaceAtScreenCenter(storage.CastlePrefab, camera, _groundLayer);
                 })
                 .AsSingle();
         }

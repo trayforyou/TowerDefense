@@ -1,3 +1,4 @@
+using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Session;
 using _Project.Scripts.UI;

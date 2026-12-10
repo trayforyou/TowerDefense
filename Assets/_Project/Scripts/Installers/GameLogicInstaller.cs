@@ -21,7 +21,6 @@ namespace _Project.Scripts.Installers
 
         public override void InstallBindings()
         {
-            Container.Bind<IAssetLoader>().To<AddressablesAssetLoader>().AsSingle();
             Container.Bind<Wallet>().AsSingle();
             Container.Bind<CastleUpper>().AsSingle();
             Container.Bind<FiringSwitch>().AsSingle();
@@ -36,7 +35,6 @@ namespace _Project.Scripts.Installers
             Container.BindInterfacesAndSelfTo<SessionHandler>().AsSingle();
             Container.BindInterfacesAndSelfTo<GameInfoCollector>().AsSingle().NonLazy();
             Container.Bind<SceneChanger>().AsSingle().WithArguments(_menuSceneName);
-
             Container.Bind<TowerBuilder>()
                 .WithId(TowerType.StrongTower)
                 .FromResolveGetter<TowerBuilderFactory>(factory => factory.CreateTowerBuilder(TowerType.StrongTower))

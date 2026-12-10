@@ -19,7 +19,7 @@ namespace _Project.Scripts.Enemies
         public event Action Running;
 
         private void Awake() => 
-            _agent = GetComponent<NavMeshAgent>(); // TO DO Если в конструктор добавить NavMeshAgent, то можно будет убрать монобех.
+            _agent = GetComponent<NavMeshAgent>();
 
         private void OnDisable() => 
             Stop();
@@ -61,7 +61,7 @@ namespace _Project.Scripts.Enemies
             RunToTower(_tokenSource.Token).Forget();
         }
 
-        private async UniTaskVoid RunToTower(CancellationToken token) // TO DO Проверить на корректную работу
+        private async UniTaskVoid RunToTower(CancellationToken token)
         {
             try
             {

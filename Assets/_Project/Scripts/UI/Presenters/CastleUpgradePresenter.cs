@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Session;
 using _Project.Scripts.UI.Views;
@@ -7,7 +8,7 @@ using Cysharp.Threading.Tasks;
 
 namespace _Project.Scripts.UI.Presenters
 {
-    public class CastleUpgradePresenter : IDisposable // TO DO жирный, как уменьшить?
+    public class CastleUpgradePresenter : IDisposable
     {
         private readonly CastleUpper _castleUpper;
         private readonly Wallet _wallet;

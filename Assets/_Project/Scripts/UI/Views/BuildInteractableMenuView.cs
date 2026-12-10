@@ -50,7 +50,7 @@ namespace _Project.Scripts.UI.Views
             SetAvailabilityView(_tMPFastTower, value);
         }
 
-        public void SetCanBuyStrongTower(bool value) // TO DO логика во VIEW
+        public void SetCanBuyStrongTower(bool value)
         {
             if (_canBuyStrongTower == value)
                 return;

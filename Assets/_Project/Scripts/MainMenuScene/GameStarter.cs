@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using _Project.Scripts.Analytics.Firebase;
+using _Project.Scripts.AssetLoader;
 using _Project.Scripts.UI.Presenters;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -17,11 +18,13 @@ namespace _Project.Scripts.MainMenuScene
         private MainMenuPresenter _mainMenuPresenter;
         private MetaMoneyBank _metaMoneyBank;
         private FirebaseCreator _firebaseCreator;
+        private BattleAssetsStorage _battleAssetsStorage;
 
         public event Action<int> OnGameStarted;
 
         private void Awake()
         {
+            _battleAssetsStorage.ReleaseAll();
             _loadingScreen.gameObject.SetActive(true);
             InitializeAll(this.GetCancellationTokenOnDestroy()).Forget();
         }
@@ -34,8 +37,9 @@ namespace _Project.Scripts.MainMenuScene
 
         [Inject]
         public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank,
-            MainMenuPresenter mainMenuPresenter)
+            MainMenuPresenter mainMenuPresenter, BattleAssetsStorage battleAssetsStorage)
         {
+            _battleAssetsStorage = battleAssetsStorage;
             _metaMoneyBank = metaMoneyBank;
             _firebaseCreator = firebaseCreator;
             _mainMenuPresenter = mainMenuPresenter;
@@ -58,8 +62,31 @@ namespace _Project.Scripts.MainMenuScene
             }
         }
 
-        private void LoadGame()
+        private void LoadGame() =>
+            LoadGameAsync(this.GetCancellationTokenOnDestroy()).Forget();
+
+        private async UniTaskVoid LoadGameAsync(CancellationToken token)
         {
+            if (_loadingScreen.gameObject.activeSelf)
+                return;
+
+            _loadingScreen.gameObject.SetActive(true);
+
+            try
+            {
+                await _battleAssetsStorage.PreloadAsync().AttachExternalCancellation(token);
+            }
+            catch (OperationCanceledException)
+            {
+                _loadingScreen.gameObject.SetActive(false);
+            }
+
+            if (token.IsCancellationRequested)
+            {
+                _battleAssetsStorage.ReleaseAll();
+                return;
+            }
+
             OnGameStarted?.Invoke(_metaMoneyBank.GetBalance());
             SceneManager.LoadScene(_gameSceneName);
         }
