@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace _Project.Scripts.UI.Views
 {
-    public class EndMenuViewer : GameInteractableMenu
+    public class EndMenuView : GameInteractableMenu
     {
         [SerializeField] private Button _restart;
         [SerializeField] private Button _menu;
@@ -39,6 +39,12 @@ namespace _Project.Scripts.UI.Views
             _menu.onClick.RemoveListener(GoToMenu);
         }
 
+        private void SetButtonInteractable(bool interactable)
+        {
+            _restart.interactable = interactable;
+            _menu.interactable = interactable;
+        }
+
         public void SetValue(int waves, int enemies, int currency)
         {
             _waves.text = _wavesText + waves;
@@ -46,10 +52,22 @@ namespace _Project.Scripts.UI.Views
             _moneyPerSession.text = _moneyPerSessionText + currency;
         }
 
-        private void RestartScene() =>
-            ButtonRestartClicked?.Invoke();
+        public override void Show()
+        {
+            SetButtonInteractable(true);
+            base.Show();
+        }
 
-        private void GoToMenu() =>
+        private void RestartScene()
+        {
+            SetButtonInteractable(false);
+            ButtonRestartClicked?.Invoke();
+        }
+
+        private void GoToMenu()
+        {
+            SetButtonInteractable(false);
             ButtonMenuClicked?.Invoke();
+        }
     }
 }

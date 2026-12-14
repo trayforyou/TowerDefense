@@ -27,6 +27,7 @@ namespace _Project.Scripts.Installers
                     context.Container.ResolveId<TowerBuilder>(TowerType.FastTower),
                     context.Container.Resolve<AddressableKeysContainer>()))
                 .AsSingle();
+            Container.BindInterfacesAndSelfTo<ContinueOfferPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<CastleUpgradePresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<EndMenuPresenter>().AsSingle();
         }

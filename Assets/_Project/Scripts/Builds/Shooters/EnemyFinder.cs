@@ -30,6 +30,7 @@ namespace _Project.Scripts.Builds.Shooters
 
         public void Find()
         {
+            _isEnabled = true;
             var tempEnemy = FindNearestEnemy();
 
             if (tempEnemy != null)

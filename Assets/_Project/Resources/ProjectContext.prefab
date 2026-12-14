@@ -76,3 +76,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectInstaller
   _levelConfig: {fileID: 11400000, guid: 73dafddd43b1127419473ccadcc09291, type: 2}
   _moneyConfig: {fileID: 11400000, guid: 8a7c3a467f23a9442a246d6c8302b905, type: 2}
+  _adsConfig: {fileID: 11400000, guid: 57c6b6a35457c1b429836f4c0a875195, type: 2}

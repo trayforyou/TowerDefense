@@ -6,6 +6,7 @@
         public readonly string GameUpgradeMenu = "GameUpgradeMenu";
         public readonly string BuildMenu = "BuildMenu";
         public readonly string MainUpgradeMenu = "MainUpgradeMenu";
+        public readonly string ContinueMenu = "ContinueOfferView";
 
         public readonly string Castle = "Castle";
         public readonly string StrongTower = "StrongTower";

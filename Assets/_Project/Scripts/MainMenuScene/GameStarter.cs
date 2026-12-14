@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using _Project.Scripts.Ads;
 using _Project.Scripts.Analytics.Firebase;
 using _Project.Scripts.AssetLoader;
 using _Project.Scripts.UI.Presenters;
@@ -15,6 +16,7 @@ namespace _Project.Scripts.MainMenuScene
         [SerializeField] private string _gameSceneName = "Game";
         [SerializeField] private LoadingScreen _loadingScreen;
 
+        private IAdsService _adsService;
         private MainMenuPresenter _mainMenuPresenter;
         private MetaMoneyBank _metaMoneyBank;
         private FirebaseCreator _firebaseCreator;
@@ -37,8 +39,9 @@ namespace _Project.Scripts.MainMenuScene
 
         [Inject]
         public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank,
-            MainMenuPresenter mainMenuPresenter, BattleAssetsStorage battleAssetsStorage)
+            MainMenuPresenter mainMenuPresenter, BattleAssetsStorage battleAssetsStorage, IAdsService adsService)
         {
+            _adsService = adsService;
             _battleAssetsStorage = battleAssetsStorage;
             _metaMoneyBank = metaMoneyBank;
             _firebaseCreator = firebaseCreator;
@@ -49,7 +52,10 @@ namespace _Project.Scripts.MainMenuScene
         {
             try
             {
-                await _firebaseCreator.Initialize().AttachExternalCancellation(token);
+                await UniTask.WhenAll(
+                _firebaseCreator.Initialize().AttachExternalCancellation(token),
+                _adsService.InitializeAsync().AttachExternalCancellation(token)
+                );
             }
             catch (Exception e)
             {

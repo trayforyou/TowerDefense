@@ -21,7 +21,10 @@ namespace _Project.Scripts.Builds.Castles
         public int CurrentHealth => _health.Points;
 
         [ContextMenu("Die")]
-        public void DieFromInspector() => Die();
+        public void DieFromInspector()
+        {
+            _health.TakeDamage(int.MaxValue);
+        }
 
         private void Awake() =>
             _particles = GetComponent<ParticleSystem>();
@@ -64,6 +67,12 @@ namespace _Project.Scripts.Builds.Castles
         public void UpSpeed(float delay) =>
             _gun.SetShootDelay(delay);
 
+        public void Revive()
+        {
+            _health.RestoreHealth();
+            _gun.FindAndShoot();
+        }
+        
         private void Die()
         {
             _gun.Stop();

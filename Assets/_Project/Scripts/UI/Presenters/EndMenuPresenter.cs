@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using _Project.Scripts.Ads;
 using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Session;
 using _Project.Scripts.UI.Views;
@@ -9,14 +10,19 @@ namespace _Project.Scripts.UI.Presenters
 {
     public class EndMenuPresenter : IDisposable
     {
-        private readonly AsyncViewContainer<EndMenuViewer> _viewContainer;
+        private readonly AsyncViewContainer<EndMenuView> _viewContainer;
+        private readonly SessionCounter _sessionCounter;
         private readonly SceneChanger _sceneChanger;
         private readonly string _viewKey;
+        private readonly IAdsService _adsService;
 
         private CancellationTokenSource _tokenSource;
 
-        public EndMenuPresenter(SceneChanger sceneChanger, AsyncViewContainer<EndMenuViewer> viewContainer, AddressableKeysContainer keysContainer)
+        public EndMenuPresenter(SceneChanger sceneChanger, AsyncViewContainer<EndMenuView> viewContainer,
+            AddressableKeysContainer keysContainer, SessionCounter sessionCounter, IAdsService adsService)
         {
+            _adsService  = adsService;
+            _sessionCounter  = sessionCounter;
             _viewKey = keysContainer.EndMenuViewer;
             _viewContainer = viewContainer;
             _sceneChanger = sceneChanger;
@@ -57,7 +63,24 @@ namespace _Project.Scripts.UI.Presenters
         private void OnRestartClicked() =>
             _sceneChanger.ReloadScene();
 
-        private void OnMenuClicked() =>
+        private void OnMenuClicked() => 
+            OnMenuClickedAsync().Forget();
+
+        private async UniTaskVoid OnMenuClickedAsync()
+        {
+            _sessionCounter.Next();
+
+            try
+            {
+                if (_sessionCounter.IsEven)
+                    await _adsService.ShowInterstitialAsync().AttachExternalCancellation(_tokenSource.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            
             _sceneChanger.GoToMenu();
+        }
     }
 }

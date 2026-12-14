@@ -16,13 +16,13 @@ namespace _Project.Scripts.UI
         protected virtual void Awake() =>
             _canvasGroup = GetComponent<CanvasGroup>();
 
-        public void Show()
+        public virtual void Show()
         {
             _canvasGroup.Show();
             IsActive = true;
         }
 
-        public void Hide()
+        public virtual void Hide()
         {
             _canvasGroup.Hide();
             IsActive = false;

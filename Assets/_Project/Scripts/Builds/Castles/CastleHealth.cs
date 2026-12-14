@@ -14,6 +14,12 @@
         public void RefreshInfo() =>
             ValueChange();
 
+        public void RestoreHealth()
+        {
+            Points = MaxPoints;
+            ValueChange();
+        }
+        
         public void TryUpgrade()
         {
             MaxPoints = (int)(MaxPoints * _healthMultiply);
