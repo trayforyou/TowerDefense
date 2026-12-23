@@ -33,7 +33,7 @@ namespace _Project.Scripts.Builds
             {
                 while (!token.IsCancellationRequested)
                 {
-                    if (Input.GetMouseButtonDown(0))
+                    if (Input.GetMouseButtonUp(0))
                         OnPrimaryClick?.Invoke();
                     
                     await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken: token);

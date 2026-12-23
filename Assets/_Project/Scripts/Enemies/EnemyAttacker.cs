@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Threading;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.ScriptableObjects;
@@ -12,8 +11,8 @@ namespace _Project.Scripts.Enemies
     {
         private EnemiesConfig _config;
         private Castle _castle;
-        private float _sqrStopDistance;
         private Transform _transform;
+        private float _sqrStopDistance;
         private CancellationTokenSource _tokenSource;
         private TimeSpan _wait;
 
@@ -37,6 +36,7 @@ namespace _Project.Scripts.Enemies
             Stop();
 
             _tokenSource = new CancellationTokenSource();
+            
             StartAttackProcess(_tokenSource.Token).Forget();
         }
 

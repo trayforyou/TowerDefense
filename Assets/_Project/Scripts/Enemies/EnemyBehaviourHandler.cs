@@ -6,7 +6,7 @@ using UnityEngine;
 namespace _Project.Scripts.Enemies
 {
     public class EnemyBehaviourHandler : IDisposable
-    { 
+    {
         private readonly Mover _mover;
         private readonly ParticleSystem _particles;
         private readonly EnemyAttacker _attacker;
@@ -31,8 +31,6 @@ namespace _Project.Scripts.Enemies
         {
             _health = new Health(config.EnemyHealth);
             float sqrStopDistance = config.EnemyStopDistance * config.EnemyStopDistance;
-            
-            ResetHealth();
 
             _attacker.Initialize(config, target, sqrStopDistance, _transform);
             _mover.SetParams(target.transform, config);
@@ -41,27 +39,27 @@ namespace _Project.Scripts.Enemies
         public void Start()
         {
             SubscribeAll();
-            
+
             _particles.Stop();
             _animator.TurnOn();
         }
 
         public void Stop()
         {
-            if (_attacker != null)
-                _attacker.Stop();
+            TurnOff();
 
-            if (_mover != null)
-                _mover.Stop();
-
-            _animator?.Stop();
             UnsubscribeAll();
         }
 
         public void TurnOff()
         {
-            _animator.TurnOff();
-            UnsubscribeAll();
+            _animator?.Stop();
+
+            if (_attacker != null)
+                _attacker.Stop();
+
+            if (_mover != null)
+                _mover.Stop();
         }
 
         public void Dispose() =>
@@ -93,6 +91,7 @@ namespace _Project.Scripts.Enemies
 
         private void Die()
         {
+            Debug.Log("Умер"); // TO DO Удалить
             _health.Died -= Die;
             Died?.Invoke();
         }

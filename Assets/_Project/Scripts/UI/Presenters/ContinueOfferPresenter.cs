@@ -4,6 +4,7 @@ using _Project.Scripts.Ads;
 using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.UI.Views;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace _Project.Scripts.UI.Presenters
 {
@@ -33,6 +34,7 @@ namespace _Project.Scripts.UI.Presenters
 
         private async UniTaskVoid ShowAsync()
         {
+            Time.timeScale = 0f;
             if (_viewContainer.View == null)
             {
                 if (await _viewContainer.TryInitializeInteractiveView(_keys.ContinueMenu, _tokenSource.Token) == false)

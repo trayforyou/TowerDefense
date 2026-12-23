@@ -12,23 +12,40 @@ namespace _Project.Scripts.Enemies
         private readonly Mover _mover;
         private readonly EnemyAttacker _attacker;
 
+        private bool _isActive;
+
         public EnemyAnimator(Animator animator, Mover mover, EnemyAttacker attacker)
         {
+            _isActive = false;
             _mover = mover;
             _attacker = attacker;
             _animator = animator;
         }
 
-        public void TurnOff() =>
-            UnsubscribeAll();
+        public void TurnOff()
+        {
+            if (_isActive)
+            {
+                UnsubscribeAll();
+                _isActive = false;
+            }
+        }
 
-        public void TurnOn() =>
+        public void TurnOn()
+        {
+            if (_isActive)
+                return;
+            
+            AnimateRun();
             SubscribeAll();
+        }
 
         public void Stop()
         {
             if (_animator != null)
                 _animator.SetBool(IsRun, false);
+            
+            TurnOff();
         }
 
         public void Dispose() =>

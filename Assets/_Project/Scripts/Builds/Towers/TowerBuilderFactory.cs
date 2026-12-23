@@ -40,14 +40,14 @@ namespace _Project.Scripts.Builds.Towers
                 _ => throw new ArgumentOutOfRangeException()
             };
             
-            float damageMultiplayer =
+            float damageMultiplier =
                 _growth.GetMultiply(MetaUpgradeType.TowerDamage, _levelData.GetLevel(MetaUpgradeType.TowerDamage));
-            float speedMultiplayer =
+            float speedMultiplier =
                 _growth.GetMultiply(MetaUpgradeType.TowerSpeed, _levelData.GetLevel(MetaUpgradeType.TowerSpeed));
 
             return new TowerBuilder(_diContainer.ResolveId<Tower>(towerType),
                 _diContainer.ResolveId<TowerConfig>(towerType), _wallet, cost,
-                _gunFactory.CreateGun, _firingSwitch, damageMultiplayer, speedMultiplayer);
+                _gunFactory.CreateGun, _firingSwitch, damageMultiplier, speedMultiplier);
         }
     }
 }

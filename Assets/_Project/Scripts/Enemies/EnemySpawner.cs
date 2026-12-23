@@ -42,7 +42,7 @@ namespace _Project.Scripts.Enemies
         {
             _cancellationTokenSource.Clear();
             _cancellationTokenSource = new CancellationTokenSource();
-            StartSpawning(_cancellationTokenSource.Token).Forget();
+            StartSpawning().Forget();
         }
         
             
@@ -54,7 +54,7 @@ namespace _Project.Scripts.Enemies
                 enemy.Stop();
         }
 
-        private async UniTaskVoid StartSpawning(CancellationToken token)
+        private async UniTaskVoid StartSpawning()
         {
             try
             {
@@ -66,7 +66,7 @@ namespace _Project.Scripts.Enemies
 
                 for (int i = 0; i < _enemiesCount; i++)
                 {
-                    await UniTask.Delay(wait, cancellationToken: token);
+                    await UniTask.Delay(wait, cancellationToken: _cancellationTokenSource.Token);
 
                     tempEnemy = _enemiesPool.Get();
                     tempEnemy.transform.position = _pointsGenerator.GetRandom();
