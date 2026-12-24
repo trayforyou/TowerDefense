@@ -91,7 +91,6 @@ namespace _Project.Scripts.Enemies
 
         private void Die()
         {
-            Debug.Log("Умер"); // TO DO Удалить
             _health.Died -= Die;
             Died?.Invoke();
         }
