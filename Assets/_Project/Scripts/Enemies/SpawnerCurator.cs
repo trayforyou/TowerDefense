@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.ScriptableObjects;
 using Cysharp.Threading.Tasks;
 
@@ -11,6 +12,7 @@ namespace _Project.Scripts.Enemies
         private EnemySpawner _spawner;
         private EnemiesConfig _config;
         private CancellationTokenSource _waveCts;
+        private readonly GameInfoCollector _gameInfoCollector;
 
         public int WaveNumber { get; private set; }
         public int EnemiesDeaths { get; private set; }
@@ -21,8 +23,9 @@ namespace _Project.Scripts.Enemies
         public event Action<int> ChangedEnemiesCount;
         public event Action<int> InitializedEnemiesCount;
 
-        public SpawnerCurator(EnemiesConfig config, EnemySpawner spawner)
+        public SpawnerCurator(EnemiesConfig config, EnemySpawner spawner, GameInfoCollector gameInfoCollector)
         {
+            _gameInfoCollector = gameInfoCollector;
             _spawner = spawner;
             _config = config;
             SubscribeAll();
@@ -40,7 +43,7 @@ namespace _Project.Scripts.Enemies
 
         public void StartWave()
         {
-            WaveNumberChanged?.Invoke(++WaveNumber);
+            _gameInfoCollector.ChangeWaveNumber(++WaveNumber);
             _spawner.StartWave();
         }
 
@@ -80,7 +83,7 @@ namespace _Project.Scripts.Enemies
 
                 if (cancellationToken.IsCancellationRequested == false)
                 {
-                    WaveNumberChanged?.Invoke(++WaveNumber);
+                    _gameInfoCollector.ChangeWaveNumber(++WaveNumber);
                     _spawner.StartWave();
                 }
             }

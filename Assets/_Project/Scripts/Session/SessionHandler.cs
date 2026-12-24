@@ -1,52 +1,54 @@
 ﻿using System;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Enemies;
 using _Project.Scripts.UI.Presenters;
-using _Project.Scripts.UI.Views;
 using UnityEngine;
+using Zenject;
 
 namespace _Project.Scripts.Session
 {
     public class SessionHandler : IDisposable
     {
-        private readonly Castle _castle;
-        private readonly FiringSwitch _firingSwitch;
         private readonly SpawnerCurator _spawnerCurator;
-        private readonly CastleUpgradePresenter _castleUpgradePresenter;
-        private readonly BuildMenuPresenter _buildMenuPresenter;
-        private readonly SessionView _sessionView;
+        private readonly FiringSwitch _firingSwitch;
         private readonly MetaMoneyBank _bank;
-        private readonly EndMenuPresenter _endMenu;
+        private readonly Castle _castle;
         private readonly Wallet _wallet;
+        private readonly CastleUpgradePresenter _castleUpgradePresenter;
         private readonly ContinueOfferPresenter _continueOfferPresenter;
+        private readonly BuildMenuPresenter _buildMenuPresenter;
+        private readonly SessionPresenter _sessionPresenter;
+        private readonly EndMenuPresenter _endMenuPresenter;
+        private readonly GameInfoCollector _gameInfoCollector;
 
         private bool _isReviveUsed;
-        
-        public event Action<int> GameEnded;
 
         public SessionHandler(Wallet wallet, Castle castle, FiringSwitch firingSwitch, SpawnerCurator spawnerCurator,
-            CastleUpgradePresenter castleUpgradePresenter, BuildMenuPresenter buildMenuPresenter, SessionView sessionView, MetaMoneyBank bank,
-            EndMenuPresenter endMenu, ContinueOfferPresenter continueOfferPresenter)
+            CastleUpgradePresenter castleUpgradePresenter, BuildMenuPresenter buildMenuPresenter, MetaMoneyBank bank,
+            EndMenuPresenter endMenuPresenter, ContinueOfferPresenter continueOfferPresenter,
+            SessionPresenter sessionPresenter, GameInfoCollector gameInfoCollector)
         {
             _isReviveUsed = false;
-            _continueOfferPresenter = continueOfferPresenter;
-            _wallet = wallet;
-            _endMenu = endMenu;
-            _castle = castle;
-            _firingSwitch = firingSwitch;
+            _gameInfoCollector = gameInfoCollector;
             _spawnerCurator = spawnerCurator;
-            _castleUpgradePresenter = castleUpgradePresenter;
-            _buildMenuPresenter = buildMenuPresenter;
-            _sessionView = sessionView;
+            _firingSwitch = firingSwitch;
+            _wallet = wallet;
+            _castle = castle;
             _bank = bank;
+            _castleUpgradePresenter = castleUpgradePresenter;
+            _continueOfferPresenter = continueOfferPresenter;
+            _buildMenuPresenter = buildMenuPresenter;
+            _sessionPresenter = sessionPresenter;
+            _endMenuPresenter = endMenuPresenter;
 
             SubscribeAll();
         }
 
         public void Start()
         {
-            _sessionView.Show();
+            _sessionPresenter.Show();
             _spawnerCurator.StartWave();
             _wallet.RefreshInfo();
         }
@@ -67,18 +69,17 @@ namespace _Project.Scripts.Session
                 _continueOfferPresenter.Show();
                 return;
             }
-            
+
             _castle.Died -= End;
             _firingSwitch.TurnOff();
             _spawnerCurator.Stop();
             UiHide();
-            _sessionView.Hide();
+            _sessionPresenter.Hide();
 
             int reward = _bank.CalculateMoney(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths);
+            _gameInfoCollector.EndGame(reward, _spawnerCurator.EnemiesDeaths);
 
-            GameEnded?.Invoke(reward);
-
-            _endMenu.Show(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths, reward);
+            _endMenuPresenter.Show(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths, reward);
         }
 
         private void UiHide()
@@ -86,7 +87,7 @@ namespace _Project.Scripts.Session
             _castleUpgradePresenter.TurnOff();
             _buildMenuPresenter.TurnOff();
         }
-        
+
         private void MadeDecision(bool decision)
         {
             if (decision)
@@ -101,24 +102,12 @@ namespace _Project.Scripts.Session
         {
             _continueOfferPresenter.OnMadeDecision += MadeDecision;
             _castle.Died += End;
-            _spawnerCurator.WaveNumberChanged += _sessionView.ChangeWaveNumber;
-            _spawnerCurator.TimeChanged += _sessionView.ChangeWaveTime;
-            _spawnerCurator.ChangedEnemiesCount += _sessionView.ChangeEnemiesCount;
-            _spawnerCurator.InitializedEnemiesCount += _sessionView.InitializeEnemiesCount;
-            _castle.ValueChanged += _sessionView.ChangeHealthInfo;
-            _wallet.ValueChanged += _sessionView.ChangeCountMoney;
         }
 
         private void UnSubscribeAll()
         {
             _continueOfferPresenter.OnMadeDecision -= MadeDecision;
             _castle.Died -= End;
-            _spawnerCurator.WaveNumberChanged -= _sessionView.ChangeWaveNumber;
-            _spawnerCurator.TimeChanged -= _sessionView.ChangeWaveTime;
-            _spawnerCurator.ChangedEnemiesCount -= _sessionView.ChangeEnemiesCount;
-            _spawnerCurator.InitializedEnemiesCount -= _sessionView.InitializeEnemiesCount;
-            _castle.ValueChanged -= _sessionView.ChangeHealthInfo;
-            _wallet.ValueChanged -= _sessionView.ChangeCountMoney;
         }
     }
 }

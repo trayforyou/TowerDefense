@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.Builds.Castles;
 using _Project.Scripts.Enemies.SpawnPoints;
 using _Project.Scripts.ScriptableObjects;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Pool;
+using Zenject;
 using static UnityEngine.Object;
 
 namespace _Project.Scripts.Enemies
@@ -22,14 +24,17 @@ namespace _Project.Scripts.Enemies
         private int _currentEnemiesCount;
         private PointsGenerator _pointsGenerator;
         private CancellationTokenSource _cancellationTokenSource;
+        private readonly GameInfoCollector _gameInfoCollector;
 
         public event Action EnemyDied;
         public event Action WaveEnded;
         public event Action<int> ChangedAliveEnemies;
         public event Action<int> StartedNewWave;
 
-        public EnemySpawner(Castle castle, EnemiesConfig config, Enemy prefab, Camera mainCamera)
+        public EnemySpawner(Castle castle, EnemiesConfig config, Enemy prefab, Camera mainCamera,
+            GameInfoCollector gameInfoCollector)
         {
+            _gameInfoCollector = gameInfoCollector;
             _prefab = prefab;
             _config = config;
             _castle = castle;
@@ -44,12 +49,12 @@ namespace _Project.Scripts.Enemies
             _cancellationTokenSource = new CancellationTokenSource();
             StartSpawning().Forget();
         }
-        
-            
+
+
         public void Stop()
         {
             _cancellationTokenSource.Clear();
-            
+
             foreach (Enemy enemy in _enemies)
                 enemy.Stop();
         }
@@ -63,6 +68,7 @@ namespace _Project.Scripts.Enemies
                 int wait = (int)(_config.EnemySpawnDelay * 1000);
                 _currentEnemiesCount = _enemiesCount;
                 StartedNewWave?.Invoke(_currentEnemiesCount);
+                _gameInfoCollector.WaveStart(_currentEnemiesCount);
 
                 for (int i = 0; i < _enemiesCount; i++)
                 {
@@ -104,6 +110,7 @@ namespace _Project.Scripts.Enemies
             {
                 _enemiesCount = (int)(_enemiesCount * _config.MultiplierEnemiesPerWave);
                 WaveEnded?.Invoke();
+                _gameInfoCollector.WaveComplete();
             }
         }
 

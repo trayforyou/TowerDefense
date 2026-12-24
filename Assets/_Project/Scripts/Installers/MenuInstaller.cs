@@ -2,7 +2,6 @@ using _Project.Scripts.Analytics;
 using _Project.Scripts.Analytics.Firebase;
 using _Project.Scripts.AssetLoader;
 using _Project.Scripts.AssetLoader.AddressablesLoader;
-using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.MainMenuScene;
 using _Project.Scripts.UI;
 using _Project.Scripts.UI.Presenters;

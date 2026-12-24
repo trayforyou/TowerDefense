@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using _Project.Scripts.Ads;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.Analytics.Firebase;
 using _Project.Scripts.AssetLoader;
 using _Project.Scripts.UI.Presenters;
@@ -21,8 +22,7 @@ namespace _Project.Scripts.MainMenuScene
         private MetaMoneyBank _metaMoneyBank;
         private FirebaseCreator _firebaseCreator;
         private BattleAssetsStorage _battleAssetsStorage;
-
-        public event Action<int> OnGameStarted;
+        private MenuInfoCollector _menuInfoCollector;
 
         private void Awake()
         {
@@ -39,8 +39,10 @@ namespace _Project.Scripts.MainMenuScene
 
         [Inject]
         public void Construct(FirebaseCreator firebaseCreator, MetaMoneyBank metaMoneyBank,
-            MainMenuPresenter mainMenuPresenter, BattleAssetsStorage battleAssetsStorage, IAdsService adsService)
+            MainMenuPresenter mainMenuPresenter, BattleAssetsStorage battleAssetsStorage, IAdsService adsService,
+            MenuInfoCollector menuInfoCollector)
         {
+            _menuInfoCollector = menuInfoCollector;
             _adsService = adsService;
             _battleAssetsStorage = battleAssetsStorage;
             _metaMoneyBank = metaMoneyBank;
@@ -53,8 +55,8 @@ namespace _Project.Scripts.MainMenuScene
             try
             {
                 await UniTask.WhenAll(
-                _firebaseCreator.Initialize().AttachExternalCancellation(token),
-                _adsService.InitializeAsync().AttachExternalCancellation(token)
+                    _firebaseCreator.Initialize().AttachExternalCancellation(token),
+                    _adsService.InitializeAsync().AttachExternalCancellation(token)
                 );
             }
             catch (Exception e)
@@ -93,7 +95,7 @@ namespace _Project.Scripts.MainMenuScene
                 return;
             }
 
-            OnGameStarted?.Invoke(_metaMoneyBank.GetBalance());
+            _menuInfoCollector.StartGame(_metaMoneyBank.GetBalance());
             SceneManager.LoadScene(_gameSceneName);
         }
     }

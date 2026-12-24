@@ -1,20 +1,28 @@
 using System;
+using _Project.Scripts.Analytics;
 
 namespace _Project.Scripts.Session
 {
     public class Wallet
     {
+        private readonly GameInfoCollector _gameInfoCollector;
         public event Action<int> ValueChanged;
 
         public int Count { get; private set; }
 
-        public void RefreshInfo() =>
+        public Wallet(GameInfoCollector gameInfoCollector) => 
+            _gameInfoCollector = gameInfoCollector;
+
+        public void RefreshInfo()
+        {
+            _gameInfoCollector.ChangeMoney(Count);
             ValueChanged?.Invoke(Count);
+        }
 
         public void AddMoney(int count)
         {
             Count += count;
-            ValueChanged?.Invoke(Count);
+            RefreshInfo();
         }
 
         public bool TryTakeMoney(int count)
@@ -23,7 +31,7 @@ namespace _Project.Scripts.Session
                 return false;
 
             Count -= count;
-            ValueChanged?.Invoke(Count);
+            RefreshInfo();
 
             return true;
         }

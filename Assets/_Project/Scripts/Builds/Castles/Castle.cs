@@ -1,7 +1,9 @@
 ﻿using System;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.ScriptableObjects;
 using UnityEngine;
+using Zenject;
 
 namespace _Project.Scripts.Builds.Castles
 {
@@ -10,21 +12,19 @@ namespace _Project.Scripts.Builds.Castles
     {
         [SerializeField] private Transform _shootPoint;
 
+        private GameInfoCollector _gameInfoCollector;
         private ParticleSystem _particles;
         private CastleHealth _health;
         private Gun _gun;
 
         public event HealthChangedEventHandler ValueChanged;
-        public event Action Damaged;
         public event Action Died;
 
         public int CurrentHealth => _health.Points;
 
         [ContextMenu("Die")]
-        public void DieFromInspector()
-        {
+        public void DieFromInspector() => 
             _health.TakeDamage(int.MaxValue);
-        }
 
         private void Awake() =>
             _particles = GetComponent<ParticleSystem>();
@@ -32,9 +32,13 @@ namespace _Project.Scripts.Builds.Castles
         private void OnDestroy()
         {
             _gun.Dispose();
-            _health.ValueChanged -= ChangedHealthValue;
+            _health.ValueChanged -= OnHealthValueChange;
             _health.Died -= Die;
         }
+
+        [Inject]
+        public void Construct(GameInfoCollector gameInfoCollector) => 
+            _gameInfoCollector = gameInfoCollector;
 
         public void TakeDamage(int damage)
         {
@@ -43,8 +47,8 @@ namespace _Project.Scripts.Builds.Castles
 
             _particles.Play();
             _health.TakeDamage(damage);
-            
-            Damaged?.Invoke();
+
+            _gameInfoCollector.DamageCastle(CurrentHealth);
         }
 
         public void SetConfig(CastleConfig config, Gun gun,float healthMultiplier)
@@ -58,7 +62,7 @@ namespace _Project.Scripts.Builds.Castles
             _gun.FindAndShoot();
         }
 
-        public void UpHealth() =>
+        public void UpHealth() => 
             _health.TryUpgrade();
 
         public void UpForce(int damage) =>
@@ -79,13 +83,13 @@ namespace _Project.Scripts.Builds.Castles
             Died?.Invoke();
         }
 
-        private void ChangedHealthValue(int points, int maxPoints) =>
+        private void OnHealthValueChange(int points, int maxPoints) =>
             ValueChanged?.Invoke(points, maxPoints);
 
         private void CreateHealth(CastleConfig config, float healthMultiplier)
         {
             _health = new CastleHealth((int)(config.StartHealthCastle * healthMultiplier), config.UpgradeMultiplier);
-            _health.ValueChanged += ChangedHealthValue;
+            _health.ValueChanged += OnHealthValueChange;
             _health.Died += Die;
             _health.RefreshInfo();
         }

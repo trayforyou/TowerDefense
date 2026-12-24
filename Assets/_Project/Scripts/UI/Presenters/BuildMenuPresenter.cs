@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using _Project.Scripts.Analytics;
 using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Session;
@@ -17,18 +18,18 @@ namespace _Project.Scripts.UI.Presenters
         private readonly Wallet _wallet;
         private readonly CancellationTokenSource _tokenSource;
         private readonly AsyncViewContainer<BuildInteractableMenuView> _viewContainer;
+        private readonly GameInfoCollector _gameInfoCollector;
         private readonly string _viewKey;
+        
         private Vector3 _buildPosition;
-        public event Action<int> TowerBuilt;
-        public event Action TooCloseRejected;
-        public event Action NoMoneyRejected;
 
         public bool IsActive => _viewContainer.View != null && _viewContainer.View.IsActive;
 
         public BuildMenuPresenter(Wallet wallet, BuildValidator validator,
             AsyncViewContainer<BuildInteractableMenuView> viewContainer, TowerBuilder strongBuilder,
-            TowerBuilder fastBuilder, AddressableKeysContainer keysContainer)
+            TowerBuilder fastBuilder, AddressableKeysContainer keysContainer,GameInfoCollector gameInfoCollector)
         {
+            _gameInfoCollector = gameInfoCollector;
             _tokenSource = new CancellationTokenSource();
             _viewKey = keysContainer.BuildMenu;
             _viewContainer = viewContainer;
@@ -51,7 +52,7 @@ namespace _Project.Scripts.UI.Presenters
             if (_validator.TryValidateBuildPoint(buildPosition))
                 ActivateAsync(buildPosition).Forget();
             else
-                TooCloseRejected?.Invoke();
+                _gameInfoCollector.RejectTooClose();
         }
 
         private async UniTaskVoid ActivateAsync(Vector3 buildPosition)
@@ -92,8 +93,8 @@ namespace _Project.Scripts.UI.Presenters
 
             if (tower != null)
                 _validator.AddTower(tower);
-
-            TowerBuilt?.Invoke(cost);
+            
+            _gameInfoCollector.TowerBuildMenu(cost);
 
             _viewContainer.View.Hide();
         }
@@ -101,13 +102,13 @@ namespace _Project.Scripts.UI.Presenters
         private void BuildFastTower()
         {
             if (_fastTowerBuilder.Build(_buildPosition) == false)
-                NoMoneyRejected?.Invoke();
+                _gameInfoCollector.RejectNoMoney();
         }
 
         private void BuildStrongTower()
         {
             if (_strongTowerBuilder.Build(_buildPosition) == false)
-                NoMoneyRejected?.Invoke();
+                _gameInfoCollector.RejectNoMoney();
         }
 
         private void ChangeOpportunitiesBuy(int count)

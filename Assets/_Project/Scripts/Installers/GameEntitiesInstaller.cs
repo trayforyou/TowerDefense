@@ -32,7 +32,11 @@ namespace _Project.Scripts.Installers
                     CastlePlacer placer = context.Container.Resolve<CastlePlacer>();
                     Camera camera = context.Container.Resolve<Camera>();
                     BattleAssetsStorage storage = context.Container.Resolve<BattleAssetsStorage>();
-                    return placer.PlaceAtScreenCenter(storage.CastlePrefab, camera, _groundLayer);
+                    Castle castle = placer.PlaceAtScreenCenter(storage.CastlePrefab, camera, _groundLayer);
+                    
+                    context.Container.InjectGameObject(castle.gameObject);
+                    
+                    return castle;
                 })
                 .AsSingle();
         }

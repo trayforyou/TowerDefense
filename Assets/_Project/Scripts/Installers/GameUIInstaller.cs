@@ -1,3 +1,4 @@
+using _Project.Scripts.Analytics;
 using _Project.Scripts.AssetLoader.AddressablesLoader;
 using _Project.Scripts.Builds.Towers;
 using _Project.Scripts.Session;
@@ -25,9 +26,11 @@ namespace _Project.Scripts.Installers
                     context.Container.Resolve<AsyncViewContainer<BuildInteractableMenuView>>(),
                     context.Container.ResolveId<TowerBuilder>(TowerType.StrongTower),
                     context.Container.ResolveId<TowerBuilder>(TowerType.FastTower),
-                    context.Container.Resolve<AddressableKeysContainer>()))
+                    context.Container.Resolve<AddressableKeysContainer>(),
+                    context.Container.Resolve<GameInfoCollector>()))
                 .AsSingle();
             Container.BindInterfacesAndSelfTo<ContinueOfferPresenter>().AsSingle();
+            Container.BindInterfacesAndSelfTo<SessionPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<CastleUpgradePresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<EndMenuPresenter>().AsSingle();
         }
