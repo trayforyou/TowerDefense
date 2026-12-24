@@ -12,7 +12,7 @@ namespace _Project.Scripts.Builds.Castles
     {
         [SerializeField] private Transform _shootPoint;
 
-        private GameInfoCollector _gameInfoCollector;
+        private GameInfoHub _gameInfoHub;
         private ParticleSystem _particles;
         private CastleHealth _health;
         private Gun _gun;
@@ -37,8 +37,8 @@ namespace _Project.Scripts.Builds.Castles
         }
 
         [Inject]
-        public void Construct(GameInfoCollector gameInfoCollector) => 
-            _gameInfoCollector = gameInfoCollector;
+        public void Construct(GameInfoHub gameInfoHub) => 
+            _gameInfoHub = gameInfoHub;
 
         public void TakeDamage(int damage)
         {
@@ -48,7 +48,7 @@ namespace _Project.Scripts.Builds.Castles
             _particles.Play();
             _health.TakeDamage(damage);
 
-            _gameInfoCollector.DamageCastle(CurrentHealth);
+            _gameInfoHub.DamageCastle(CurrentHealth);
         }
 
         public void SetConfig(CastleConfig config, Gun gun,float healthMultiplier)

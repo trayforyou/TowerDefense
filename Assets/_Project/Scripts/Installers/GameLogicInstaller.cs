@@ -33,7 +33,7 @@ namespace _Project.Scripts.Installers
             Container.BindInterfacesAndSelfTo<MoneyCollector>().AsSingle();
             Container.BindInterfacesAndSelfTo<InputDispatcher>().AsSingle();
             Container.BindInterfacesAndSelfTo<SessionHandler>().AsSingle();
-            Container.BindInterfacesAndSelfTo<GameInfoCollector>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<GameInfoHub>().AsSingle().NonLazy();
             Container.Bind<SceneChanger>().AsSingle().WithArguments(_menuSceneName);
             Container.Bind<TowerBuilder>()
                 .WithId(TowerType.StrongTower)

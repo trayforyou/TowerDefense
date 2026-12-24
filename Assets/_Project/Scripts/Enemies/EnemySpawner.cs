@@ -24,7 +24,7 @@ namespace _Project.Scripts.Enemies
         private int _currentEnemiesCount;
         private PointsGenerator _pointsGenerator;
         private CancellationTokenSource _cancellationTokenSource;
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
 
         public event Action EnemyDied;
         public event Action WaveEnded;
@@ -32,9 +32,9 @@ namespace _Project.Scripts.Enemies
         public event Action<int> StartedNewWave;
 
         public EnemySpawner(Castle castle, EnemiesConfig config, Enemy prefab, Camera mainCamera,
-            GameInfoCollector gameInfoCollector)
+            GameInfoHub gameInfoHub)
         {
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _prefab = prefab;
             _config = config;
             _castle = castle;
@@ -68,7 +68,7 @@ namespace _Project.Scripts.Enemies
                 int wait = (int)(_config.EnemySpawnDelay * 1000);
                 _currentEnemiesCount = _enemiesCount;
                 StartedNewWave?.Invoke(_currentEnemiesCount);
-                _gameInfoCollector.WaveStart(_currentEnemiesCount);
+                _gameInfoHub.WaveStart(_currentEnemiesCount);
 
                 for (int i = 0; i < _enemiesCount; i++)
                 {
@@ -110,7 +110,7 @@ namespace _Project.Scripts.Enemies
             {
                 _enemiesCount = (int)(_enemiesCount * _config.MultiplierEnemiesPerWave);
                 WaveEnded?.Invoke();
-                _gameInfoCollector.WaveComplete();
+                _gameInfoHub.WaveComplete();
             }
         }
 

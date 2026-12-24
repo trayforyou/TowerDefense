@@ -27,7 +27,7 @@ namespace _Project.Scripts.Installers
                     context.Container.ResolveId<TowerBuilder>(TowerType.StrongTower),
                     context.Container.ResolveId<TowerBuilder>(TowerType.FastTower),
                     context.Container.Resolve<AddressableKeysContainer>(),
-                    context.Container.Resolve<GameInfoCollector>()))
+                    context.Container.Resolve<GameInfoHub>()))
                 .AsSingle();
             Container.BindInterfacesAndSelfTo<ContinueOfferPresenter>().AsSingle();
             Container.BindInterfacesAndSelfTo<SessionPresenter>().AsSingle();

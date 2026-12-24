@@ -12,7 +12,7 @@ namespace _Project.Scripts.Enemies
         private EnemySpawner _spawner;
         private EnemiesConfig _config;
         private CancellationTokenSource _waveCts;
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
 
         public int WaveNumber { get; private set; }
         public int EnemiesDeaths { get; private set; }
@@ -23,9 +23,9 @@ namespace _Project.Scripts.Enemies
         public event Action<int> ChangedEnemiesCount;
         public event Action<int> InitializedEnemiesCount;
 
-        public SpawnerCurator(EnemiesConfig config, EnemySpawner spawner, GameInfoCollector gameInfoCollector)
+        public SpawnerCurator(EnemiesConfig config, EnemySpawner spawner, GameInfoHub gameInfoHub)
         {
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _spawner = spawner;
             _config = config;
             SubscribeAll();
@@ -43,7 +43,7 @@ namespace _Project.Scripts.Enemies
 
         public void StartWave()
         {
-            _gameInfoCollector.ChangeWaveNumber(++WaveNumber);
+            _gameInfoHub.ChangeWaveNumber(++WaveNumber);
             _spawner.StartWave();
         }
 
@@ -83,7 +83,7 @@ namespace _Project.Scripts.Enemies
 
                 if (cancellationToken.IsCancellationRequested == false)
                 {
-                    _gameInfoCollector.ChangeWaveNumber(++WaveNumber);
+                    _gameInfoHub.ChangeWaveNumber(++WaveNumber);
                     _spawner.StartWave();
                 }
             }

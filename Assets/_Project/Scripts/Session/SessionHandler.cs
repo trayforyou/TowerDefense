@@ -5,7 +5,6 @@ using _Project.Scripts.Builds.Shooters;
 using _Project.Scripts.Enemies;
 using _Project.Scripts.UI.Presenters;
 using UnityEngine;
-using Zenject;
 
 namespace _Project.Scripts.Session
 {
@@ -21,17 +20,17 @@ namespace _Project.Scripts.Session
         private readonly BuildMenuPresenter _buildMenuPresenter;
         private readonly SessionPresenter _sessionPresenter;
         private readonly EndMenuPresenter _endMenuPresenter;
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
 
         private bool _isReviveUsed;
 
         public SessionHandler(Wallet wallet, Castle castle, FiringSwitch firingSwitch, SpawnerCurator spawnerCurator,
             CastleUpgradePresenter castleUpgradePresenter, BuildMenuPresenter buildMenuPresenter, MetaMoneyBank bank,
             EndMenuPresenter endMenuPresenter, ContinueOfferPresenter continueOfferPresenter,
-            SessionPresenter sessionPresenter, GameInfoCollector gameInfoCollector)
+            SessionPresenter sessionPresenter, GameInfoHub gameInfoHub)
         {
             _isReviveUsed = false;
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _spawnerCurator = spawnerCurator;
             _firingSwitch = firingSwitch;
             _wallet = wallet;
@@ -77,7 +76,7 @@ namespace _Project.Scripts.Session
             _sessionPresenter.Hide();
 
             int reward = _bank.CalculateMoney(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths);
-            _gameInfoCollector.EndGame(reward, _spawnerCurator.EnemiesDeaths);
+            _gameInfoHub.EndGame(reward, _spawnerCurator.EnemiesDeaths);
 
             _endMenuPresenter.Show(_spawnerCurator.WaveNumber, _spawnerCurator.EnemiesDeaths, reward);
         }

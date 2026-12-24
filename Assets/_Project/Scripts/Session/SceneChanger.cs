@@ -6,23 +6,23 @@ namespace _Project.Scripts.Session
     public class SceneChanger
     {
         private readonly string _mainMenuScene;
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
 
-        public SceneChanger(string sceneName, GameInfoCollector gameInfoCollector)
+        public SceneChanger(string sceneName, GameInfoHub gameInfoHub)
         {
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _mainMenuScene = sceneName;
         }
 
         public void ReloadScene()
         {
-            _gameInfoCollector.RestartSession();
+            _gameInfoHub.RestartSession();
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
         public void GoToMenu()
         {
-            _gameInfoCollector.ReturnedToMenu();
+            _gameInfoHub.ReturnedToMenu();
             SceneManager.LoadScene(_mainMenuScene);
         }
     }

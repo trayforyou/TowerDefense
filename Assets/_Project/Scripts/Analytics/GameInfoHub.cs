@@ -1,8 +1,6 @@
-﻿using UnityEngine;
-
-namespace _Project.Scripts.Analytics
+﻿namespace _Project.Scripts.Analytics
 {
-    public class GameInfoCollector
+    public class GameInfoHub
     {
         private const string NotEnoughCoins = "not_enough_coins";
         private const string TooCloseToTower = "too_close_to_tower";
@@ -14,7 +12,7 @@ namespace _Project.Scripts.Analytics
         private int _wavesSurvived;
         private int _currentMoney;
 
-        public GameInfoCollector(IGameInfoDispatcher infoDispatcher, MetaMoneyBank metaMoneyBank)
+        public GameInfoHub(IGameInfoDispatcher infoDispatcher, MetaMoneyBank metaMoneyBank)
         {
             _wavesSurvived = 0;
             _currentTowersCount = 0;

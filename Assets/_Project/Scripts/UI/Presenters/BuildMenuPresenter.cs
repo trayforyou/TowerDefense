@@ -18,7 +18,7 @@ namespace _Project.Scripts.UI.Presenters
         private readonly Wallet _wallet;
         private readonly CancellationTokenSource _tokenSource;
         private readonly AsyncViewContainer<BuildInteractableMenuView> _viewContainer;
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
         private readonly string _viewKey;
         
         private Vector3 _buildPosition;
@@ -27,9 +27,9 @@ namespace _Project.Scripts.UI.Presenters
 
         public BuildMenuPresenter(Wallet wallet, BuildValidator validator,
             AsyncViewContainer<BuildInteractableMenuView> viewContainer, TowerBuilder strongBuilder,
-            TowerBuilder fastBuilder, AddressableKeysContainer keysContainer,GameInfoCollector gameInfoCollector)
+            TowerBuilder fastBuilder, AddressableKeysContainer keysContainer,GameInfoHub gameInfoHub)
         {
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _tokenSource = new CancellationTokenSource();
             _viewKey = keysContainer.BuildMenu;
             _viewContainer = viewContainer;
@@ -52,7 +52,7 @@ namespace _Project.Scripts.UI.Presenters
             if (_validator.TryValidateBuildPoint(buildPosition))
                 ActivateAsync(buildPosition).Forget();
             else
-                _gameInfoCollector.RejectTooClose();
+                _gameInfoHub.RejectTooClose();
         }
 
         private async UniTaskVoid ActivateAsync(Vector3 buildPosition)
@@ -94,7 +94,7 @@ namespace _Project.Scripts.UI.Presenters
             if (tower != null)
                 _validator.AddTower(tower);
             
-            _gameInfoCollector.TowerBuildMenu(cost);
+            _gameInfoHub.TowerBuildMenu(cost);
 
             _viewContainer.View.Hide();
         }
@@ -102,13 +102,13 @@ namespace _Project.Scripts.UI.Presenters
         private void BuildFastTower()
         {
             if (_fastTowerBuilder.Build(_buildPosition) == false)
-                _gameInfoCollector.RejectNoMoney();
+                _gameInfoHub.RejectNoMoney();
         }
 
         private void BuildStrongTower()
         {
             if (_strongTowerBuilder.Build(_buildPosition) == false)
-                _gameInfoCollector.RejectNoMoney();
+                _gameInfoHub.RejectNoMoney();
         }
 
         private void ChangeOpportunitiesBuy(int count)

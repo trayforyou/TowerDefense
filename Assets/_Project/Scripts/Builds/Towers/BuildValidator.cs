@@ -12,11 +12,11 @@ namespace _Project.Scripts.Builds.Towers
         private readonly float _minDistanceForBuilding;
 
         private HashSet<Tower> _towers = new();
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
 
-        public BuildValidator(Castle castle, BuildConfig buildConfig, GameInfoCollector gameInfoCollector)
+        public BuildValidator(Castle castle, BuildConfig buildConfig, GameInfoHub gameInfoHub)
         {
-            _gameInfoCollector = gameInfoCollector;
+            _gameInfoHub = gameInfoHub;
             _minDistanceForBuilding = buildConfig.MinDistanceForBuilding;
             _castle = castle;
         }
@@ -24,7 +24,7 @@ namespace _Project.Scripts.Builds.Towers
         public void AddTower(Tower tower)
         {
             _towers.Add(tower);
-            _gameInfoCollector.ChangeTowersCount(_towers.Count);
+            _gameInfoHub.ChangeTowersCount(_towers.Count);
         }
 
         public bool TryValidateBuildPoint(Vector3 buildPosition)

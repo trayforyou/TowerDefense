@@ -5,17 +5,17 @@ namespace _Project.Scripts.Session
 {
     public class Wallet
     {
-        private readonly GameInfoCollector _gameInfoCollector;
+        private readonly GameInfoHub _gameInfoHub;
         public event Action<int> ValueChanged;
 
         public int Count { get; private set; }
 
-        public Wallet(GameInfoCollector gameInfoCollector) => 
-            _gameInfoCollector = gameInfoCollector;
+        public Wallet(GameInfoHub gameInfoHub) => 
+            _gameInfoHub = gameInfoHub;
 
         public void RefreshInfo()
         {
-            _gameInfoCollector.ChangeMoney(Count);
+            _gameInfoHub.ChangeMoney(Count);
             ValueChanged?.Invoke(Count);
         }
 

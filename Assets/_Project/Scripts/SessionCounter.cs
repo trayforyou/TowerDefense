@@ -2,7 +2,7 @@
 {
     public class SessionCounter
     {
-        private int _sessionNumber = 0;
+        private int _sessionNumber;
 
         public bool IsEven => _sessionNumber % 2 == 0;
 
